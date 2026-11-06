@@ -1,28 +1,67 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { getCustomerByCpf } from '../../api/customers.api'
+import {
+  useEffect,
+  useState,
+  type FormEvent,
+} from 'react'
+
+import {
+  getCustomerByCpf,
+} from '../../api/customers.api'
+
+import {
+  getCustomerRewards,
+} from '../../api/customer-rewards.api'
+
 import {
   deletePurchase,
   getCustomerPurchases,
   getPurchases,
   registerPurchase,
 } from '../../api/purchases.api'
-import { ApiError } from '../../api/client'
-import { useAuth } from '../../auth/useAuth'
-import type { Customer } from '../../types/customer'
+
+import {
+  ApiError,
+} from '../../api/client'
+
+import {
+  useAuth,
+} from '../../auth/useAuth'
+
+import type {
+  Customer,
+} from '../../types/customer'
+
 import type {
   CompanyPurchaseHistory,
   CustomerPurchaseHistory,
   Purchase,
 } from '../../types/purchase'
+
 import {
   formatCpf,
   getCpfValidationError,
 } from '../../utils/cpf'
-import { toast } from 'react-toastify'
 
+import {
+  buildPurchaseWhatsAppMessage,
+  buildWhatsAppUrl,
+  getPurchaseWhatsAppTone,
+  normalizeWhatsAppPhone,
+  type PurchaseWhatsAppTone,
+} from '../../utils/whatsapp'
+
+import {
+  toast,
+} from 'react-toastify'
+
+
+// =====================================================
+// REGISTRAR COMPRA
+// =====================================================
 
 export function PurchaseRegistrationPage() {
-  const { session } = useAuth()
+  const { session } =
+    useAuth()
 
   return (
     <PurchaseRegistrationForm
@@ -40,12 +79,111 @@ type LastPurchase =
     | 'fiscalDocumentNumber'
     | 'purchaseDate'
   > & {
-    cancelExpiresAt: number
+    cancelExpiresAt:
+      number
   }
 
 
 const cancellationWindow =
   30 * 60 * 1000
+
+
+const notificationWindow =
+  30 * 60 * 1000
+
+
+function purchaseNotificationStorageKey(
+  companyId: number,
+  purchaseId: string,
+) {
+  return `loyalty:purchase-notification:${companyId}:${purchaseId}`
+}
+
+
+function getPurchaseNotificationClickedAt(
+  companyId: number,
+  purchaseId: string,
+): number | null {
+  try {
+    const value =
+      localStorage.getItem(
+        purchaseNotificationStorageKey(
+          companyId,
+          purchaseId,
+        ),
+      )
+
+
+    if (!value) {
+      return null
+    }
+
+
+    const clickedAt =
+      Number(
+        value,
+      )
+
+
+    return Number.isFinite(
+      clickedAt,
+    )
+      ? clickedAt
+      : null
+
+  } catch {
+    return null
+  }
+}
+
+
+function storePurchaseNotificationClick(
+  companyId: number,
+  purchaseId: string,
+) {
+  try {
+    localStorage.setItem(
+      purchaseNotificationStorageKey(
+        companyId,
+        purchaseId,
+      ),
+      String(
+        Date.now(),
+      ),
+    )
+
+  } catch {
+    // O envio continua funcionando mesmo
+    // se localStorage não estiver disponível.
+  }
+}
+
+
+function isPurchaseNotificationLocked(
+  companyId: number,
+  purchaseId: string,
+) {
+  const clickedAt =
+    getPurchaseNotificationClickedAt(
+      companyId,
+      purchaseId,
+    )
+
+
+  if (
+    clickedAt ===
+    null
+  ) {
+    return false
+  }
+
+
+  return (
+    Date.now() >=
+    clickedAt +
+      notificationWindow
+  )
+}
 
 
 function isExpired(
@@ -62,11 +200,14 @@ function isLastPurchase(
   value: unknown,
 ): value is LastPurchase {
   if (
-    typeof value !== 'object' ||
-    value === null
+    typeof value !==
+      'object' ||
+    value ===
+      null
   ) {
     return false
   }
+
 
   return (
     'idPurchase' in value &&
@@ -79,7 +220,9 @@ function isLastPurchase(
       'string' &&
     value.amount.trim() !== '' &&
     Number.isFinite(
-      Number(value.amount),
+      Number(
+        value.amount,
+      ),
     ) &&
 
     'fiscalDocumentNumber' in value &&
@@ -109,14 +252,10 @@ function isLastPurchase(
 }
 
 
-// Storage serve apenas para lembrar
-// a última compra no navegador.
-//
-// A autorização verdadeira continua
-// sendo feita no backend.
 function storeLastPurchase(
   key: string,
-  purchase: LastPurchase | null,
+  purchase:
+    LastPurchase | null,
 ) {
   try {
     if (purchase) {
@@ -126,35 +265,45 @@ function storeLastPurchase(
           purchase,
         ),
       )
+
     } else {
       localStorage.removeItem(
         key,
       )
     }
+
   } catch {
-    // A página continua funcionando
-    // mesmo sem localStorage.
+    // A aplicação continua funcionando
+    // mesmo se localStorage não estiver disponível.
   }
 }
 
 
 function PurchaseRegistrationForm() {
-  const { session } = useAuth()
+  const { session } =
+    useAuth()
+
 
   const [
     cpf,
     setCpf,
-  ] = useState('')
+  ] =
+    useState('')
+
 
   const [
     amount,
     setAmount,
-  ] = useState('')
+  ] =
+    useState('')
+
 
   const [
     fiscalDocumentNumber,
     setFiscalDocumentNumber,
-  ] = useState('')
+  ] =
+    useState('')
+
 
   const [
     customer,
@@ -164,35 +313,48 @@ function PurchaseRegistrationForm() {
       null,
     )
 
+
   const [
     error,
     setError,
-  ] = useState('')
+  ] =
+    useState('')
+
 
   const [
     cpfError,
     setCpfError,
-  ] = useState('')
+  ] =
+    useState('')
+
 
   const [
     fiscalDocumentError,
     setFiscalDocumentError,
-  ] = useState('')
+  ] =
+    useState('')
+
 
   const [
     amountError,
     setAmountError,
-  ] = useState('')
+  ] =
+    useState('')
+
 
   const [
     isSearching,
     setIsSearching,
-  ] = useState(false)
+  ] =
+    useState(false)
+
 
   const [
     isSubmitting,
     setIsSubmitting,
-  ] = useState(false)
+  ] =
+    useState(false)
+
 
   const [
     lastPurchase,
@@ -202,26 +364,34 @@ function PurchaseRegistrationForm() {
       null,
     )
 
+
   const [
     isCancelling,
     setIsCancelling,
-  ] = useState(false)
+  ] =
+    useState(false)
 
 
   const companyId =
-    session?.company.idCompany ??
+    session?.company
+      .idCompany ??
     0
+
 
   const token =
     session?.token ??
     ''
 
+
   const employeeId =
     session?.employee
       .idCompanyEmployee
 
+
   const role =
-    session?.employee.role
+    session?.employee
+      .role
+
 
   const storageKey =
     companyId &&
@@ -234,127 +404,153 @@ function PurchaseRegistrationForm() {
   // RECUPERAR ÚLTIMA COMPRA
   // ===================================================
 
-  useEffect(() => {
-    setLastPurchase(
-      null,
-    )
-
-    if (!storageKey) {
-      return
-    }
-
-    try {
-      const saved =
-        localStorage.getItem(
-          storageKey,
-        )
-
-      if (
-        saved === null
-      ) {
-        return
-      }
-
-      const parsed: unknown =
-        JSON.parse(
-          saved,
-        )
-
-      if (
-        !isLastPurchase(
-          parsed,
-        ) ||
-        (
-          role === 'CAIXA' &&
-          isExpired(
-            parsed,
-          )
-        )
-      ) {
-        storeLastPurchase(
-          storageKey,
-          null,
-        )
-
-        return
-      }
-
-      setLastPurchase({
-        idPurchase:
-          parsed.idPurchase,
-
-        amount:
-          parsed.amount,
-
-        fiscalDocumentNumber:
-          parsed.fiscalDocumentNumber,
-
-        purchaseDate:
-          parsed.purchaseDate,
-
-        cancelExpiresAt:
-          parsed.cancelExpiresAt,
-      })
-    } catch {
-      storeLastPurchase(
-        storageKey,
+  useEffect(
+    () => {
+      setLastPurchase(
         null,
       )
-    }
-  }, [
-    storageKey,
-    role,
-  ])
 
 
-  // ===================================================
-  // EXPIRAR BOTÃO DO CAIXA
-  // ===================================================
+      if (!storageKey) {
+        return
+      }
 
-  useEffect(() => {
-    if (
-      role !== 'CAIXA' ||
-      !lastPurchase ||
-      !storageKey
-    ) {
-      return
-    }
 
-    function checkExpiration() {
-      if (
-        lastPurchase &&
-        isExpired(
-          lastPurchase,
-        )
-      ) {
-        setLastPurchase(
-          null,
-        )
+      try {
+        const saved =
+          localStorage.getItem(
+            storageKey,
+          )
 
+
+        if (
+          saved ===
+          null
+        ) {
+          return
+        }
+
+
+        const parsed:
+          unknown =
+            JSON.parse(
+              saved,
+            )
+
+
+        if (
+          !isLastPurchase(
+            parsed,
+          ) ||
+          (
+            role ===
+              'CAIXA' &&
+            isExpired(
+              parsed,
+            )
+          )
+        ) {
+          storeLastPurchase(
+            storageKey,
+            null,
+          )
+
+          return
+        }
+
+
+        setLastPurchase({
+          idPurchase:
+            parsed
+              .idPurchase,
+
+          amount:
+            parsed
+              .amount,
+
+          fiscalDocumentNumber:
+            parsed
+              .fiscalDocumentNumber,
+
+          purchaseDate:
+            parsed
+              .purchaseDate,
+
+          cancelExpiresAt:
+            parsed
+              .cancelExpiresAt,
+        })
+
+      } catch {
         storeLastPurchase(
-          storageKey!,
+          storageKey,
           null,
         )
       }
-    }
+    },
+    [
+      storageKey,
+      role,
+    ],
+  )
 
-    checkExpiration()
 
-    const timer =
-      window.setInterval(
-        checkExpiration,
-        15_000,
-      )
+  // ===================================================
+  // EXPIRAR BOTÃO DE CANCELAMENTO DO CAIXA
+  // ===================================================
 
-    return () =>
-      window.clearInterval(
-        timer,
-      )
-  }, [
-    lastPurchase,
-    role,
-    storageKey,
-  ])
+  useEffect(
+    () => {
+      if (
+        role !==
+          'CAIXA' ||
+        !lastPurchase ||
+        !storageKey
+      ) {
+        return
+      }
+
+
+      function checkExpiration() {
+        if (
+          lastPurchase &&
+          isExpired(
+            lastPurchase,
+          )
+        ) {
+          setLastPurchase(
+            null,
+          )
+
+          storeLastPurchase(
+            storageKey!,
+            null,
+          )
+        }
+      }
+
+
+      checkExpiration()
+
+
+      const timer =
+        window.setInterval(
+          checkExpiration,
+          15_000,
+        )
+
+
+      return () =>
+        window.clearInterval(
+          timer,
+        )
+    },
+    [
+      lastPurchase,
+      role,
+      storageKey,
+    ],
+  )
 
 
   // ===================================================
@@ -371,6 +567,7 @@ function PurchaseRegistrationForm() {
       return
     }
 
+
     const confirmed =
       window.confirm(
         `Tem certeza que deseja cancelar a última compra?\n\n` +
@@ -380,33 +577,41 @@ function PurchaseRegistrationForm() {
         `O progresso de fidelidade já concedido não será alterado.`,
       )
 
+
     if (!confirmed) {
       return
     }
+
 
     setIsCancelling(
       true,
     )
 
+
     try {
       await deletePurchase(
         companyId,
-        lastPurchase.idPurchase,
+        lastPurchase
+          .idPurchase,
         token,
       )
+
 
       setLastPurchase(
         null,
       )
+
 
       storeLastPurchase(
         storageKey,
         null,
       )
 
+
       toast.success(
         'Última compra cancelada com sucesso.',
       )
+
     } catch (
       requestError
     ) {
@@ -440,8 +645,10 @@ function PurchaseRegistrationForm() {
           'Não foi possível cancelar esta compra.',
         )
 
+
         if (
-          role === 'CAIXA' &&
+          role ===
+            'CAIXA' &&
           isExpired(
             lastPurchase,
           )
@@ -502,10 +709,12 @@ function PurchaseRegistrationForm() {
     setError('')
     setCpfError('')
 
+
     const validationError =
       getCpfValidationError(
         cpf,
       )
+
 
     if (
       validationError
@@ -517,6 +726,7 @@ function PurchaseRegistrationForm() {
       return
     }
 
+
     setIsSearching(
       true,
     )
@@ -524,6 +734,7 @@ function PurchaseRegistrationForm() {
     setCustomer(
       null,
     )
+
 
     try {
       setCustomer(
@@ -562,6 +773,7 @@ function PurchaseRegistrationForm() {
   ) {
     event.preventDefault()
 
+
     if (
       !customer ||
       isCancelling ||
@@ -570,12 +782,16 @@ function PurchaseRegistrationForm() {
       return
     }
 
+
     setError('')
     setFiscalDocumentError('')
     setAmountError('')
 
+
     const normalizedFiscalDocumentNumber =
-      fiscalDocumentNumber.trim()
+      fiscalDocumentNumber
+        .trim()
+
 
     if (
       !normalizedFiscalDocumentNumber
@@ -587,9 +803,11 @@ function PurchaseRegistrationForm() {
       return
     }
 
+
     if (
       normalizedFiscalDocumentNumber
-        .length > 60
+        .length >
+      60
     ) {
       setFiscalDocumentError(
         'O número da nota ou cupom fiscal deve possuir no máximo 60 caracteres.',
@@ -598,13 +816,16 @@ function PurchaseRegistrationForm() {
       return
     }
 
+
     const purchaseAmount =
       amountToNumber(
         amount,
       )
 
+
     if (
-      purchaseAmount <= 0
+      purchaseAmount <=
+      0
     ) {
       setAmountError(
         'Informe um valor de compra maior que zero.',
@@ -613,9 +834,11 @@ function PurchaseRegistrationForm() {
       return
     }
 
+
     setIsSubmitting(
       true,
     )
+
 
     try {
       const purchase =
@@ -623,7 +846,9 @@ function PurchaseRegistrationForm() {
           companyId,
           {
             cpf:
-              customer.person.cpf,
+              customer
+                .person
+                .cpf,
 
             fiscalDocumentNumber:
               normalizedFiscalDocumentNumber,
@@ -635,27 +860,23 @@ function PurchaseRegistrationForm() {
         )
 
 
-      // O prazo visual de 30 minutos começa
-      // no momento em que o frontend recebe
-      // confirmação da venda.
-      //
-      // A segurança real continua sendo
-      // validada pelo backend.
-
       const latest:
         LastPurchase = {
           idPurchase:
-            purchase.idPurchase,
+            purchase
+              .idPurchase,
 
           amount:
-            purchase.amount,
+            purchase
+              .amount,
 
           fiscalDocumentNumber:
             purchase
               .fiscalDocumentNumber,
 
           purchaseDate:
-            purchase.purchaseDate,
+            purchase
+              .purchaseDate,
 
           cancelExpiresAt:
             Date.now() +
@@ -768,9 +989,11 @@ function PurchaseRegistrationForm() {
 
           <input
             id="purchase-cpf"
-            value={cpf}
+            value={
+              cpf
+            }
             onChange={(
-              event
+              event,
             ) =>
               changeCpf(
                 event
@@ -833,12 +1056,16 @@ function PurchaseRegistrationForm() {
             </p>
 
             <h2 id="purchase-customer-name">
-              {customer.person.name}
+              {customer
+                .person
+                .name}
             </h2>
 
             <p>
               {formatCpf(
-                customer.person.cpf,
+                customer
+                  .person
+                  .cpf,
               )}
             </p>
           </article>
@@ -862,10 +1089,12 @@ function PurchaseRegistrationForm() {
                   fiscalDocumentNumber
                 }
                 onChange={(
-                  event
+                  event,
                 ) => {
                   setFiscalDocumentNumber(
-                    event.target.value,
+                    event
+                      .target
+                      .value,
                   )
 
                   setFiscalDocumentError(
@@ -916,11 +1145,13 @@ function PurchaseRegistrationForm() {
                     amount
                   }
                   onChange={(
-                    event
+                    event,
                   ) => {
                     setAmount(
                       formatAmountInput(
-                        event.target.value,
+                        event
+                          .target
+                          .value,
                       ),
                     )
 
@@ -948,7 +1179,9 @@ function PurchaseRegistrationForm() {
 
               <small id="purchase-amount-help">
                 O valor será registrado
-                para {customer.person.name}.
+                para {customer
+                  .person
+                  .name}.
               </small>
 
               {amountError && (
@@ -1004,12 +1237,16 @@ function PurchaseRegistrationForm() {
 
 type PurchaseHistoryResult =
   | {
-      kind: 'company'
-      data: CompanyPurchaseHistory
+      kind:
+        'company'
+      data:
+        CompanyPurchaseHistory
     }
   | {
-      kind: 'customer'
-      data: CustomerPurchaseHistory
+      kind:
+        'customer'
+      data:
+        CustomerPurchaseHistory
     }
 
 
@@ -1022,14 +1259,28 @@ type CancellablePurchase =
   >
 
 
+type NotifiablePurchase =
+  Pick<
+    Purchase,
+    | 'idPurchase'
+    | 'purchaseDate'
+  >
+
+
 export function PurchaseHistoryPage() {
-  const { session } = useAuth()
+  const { session } =
+    useAuth()
+
 
   const role =
-    session?.employee.role
+    session?.employee
+      .role
+
 
   const isAdmin =
-    role === 'ADMIN'
+    role ===
+    'ADMIN'
+
 
   const [
     cancellingPurchaseIds,
@@ -1040,10 +1291,33 @@ export function PurchaseHistoryPage() {
         new Set(),
     )
 
+
+  const [
+    notifyingPurchaseIds,
+    setNotifyingPurchaseIds,
+  ] =
+    useState<Set<string>>(
+      () =>
+        new Set(),
+    )
+
+
+  const [
+    notifiedPurchaseIds,
+    setNotifiedPurchaseIds,
+  ] =
+    useState<Set<string>>(
+      () =>
+        new Set(),
+    )
+
+
   const [
     cpf,
     setCpf,
-  ] = useState('')
+  ] =
+    useState('')
+
 
   const [
     history,
@@ -1053,111 +1327,227 @@ export function PurchaseHistoryPage() {
       null,
     )
 
+
   const [
     error,
     setError,
-  ] = useState('')
+  ] =
+    useState('')
+
 
   const [
     cpfError,
     setCpfError,
-  ] = useState('')
+  ] =
+    useState('')
+
 
   const [
     isLoading,
     setIsLoading,
-  ] = useState(false)
+  ] =
+    useState(false)
+
 
   const companyId =
-    session?.company.idCompany ??
+    session?.company
+      .idCompany ??
     0
+
 
   const token =
     session?.token ??
     ''
 
 
-  useEffect(() => {
-    if (
-      !companyId ||
-      !token
-    ) {
-      return
-    }
+  // ===================================================
+  // CARREGAR HISTÓRICO INICIAL
+  // ===================================================
 
-    let cancelled =
-      false
+  useEffect(
+    () => {
+      if (
+        !companyId ||
+        !token
+      ) {
+        return
+      }
 
-    setIsLoading(
-      true,
-    )
 
-    setHistory(
-      null,
-    )
+      let cancelled =
+        false
 
-    setError('')
 
-    getPurchases(
+      setIsLoading(
+        true,
+      )
+
+      setHistory(
+        null,
+      )
+
+      setError('')
+
+
+      getPurchases(
+        companyId,
+        token,
+      )
+        .then(
+          (
+            data,
+          ) => {
+            if (
+              !cancelled
+            ) {
+              setHistory({
+                kind:
+                  'company',
+
+                data,
+              })
+            }
+          },
+        )
+        .catch(
+          (
+            requestError:
+              unknown,
+          ) => {
+            if (
+              !cancelled
+            ) {
+              setError(
+                getHistoryError(
+                  requestError,
+                ),
+              )
+            }
+          },
+        )
+        .finally(
+          () => {
+            if (
+              !cancelled
+            ) {
+              setIsLoading(
+                false,
+              )
+            }
+          },
+        )
+
+
+      return () => {
+        cancelled =
+          true
+      }
+    },
+    [
       companyId,
       token,
-    )
-      .then(
-        (
-          data,
-        ) => {
-          if (
-            !cancelled
-          ) {
-            setHistory({
-              kind:
-                'company',
+    ],
+  )
 
-              data,
-            })
-          }
-        },
-      )
-      .catch(
-        (
-          requestError:
-            unknown,
-        ) => {
+
+  // ===================================================
+  // ATUALIZAR STATUS DE NOTIFICAÇÃO
+  //
+  // Após um envio bem-sucedido:
+  //
+  // - durante 30 minutos o botão continua
+  //   "Notificar cliente" e clicável;
+  //
+  // - após 30 minutos vira "Notificado"
+  //   e fica bloqueado.
+  //
+  // Um novo clique dentro dos 30 minutos
+  // reinicia a contagem.
+  // ===================================================
+
+  useEffect(
+    () => {
+      if (
+        !companyId ||
+        !history
+      ) {
+        setNotifiedPurchaseIds(
+          new Set(),
+        )
+
+        return
+      }
+
+
+      function refreshNotificationStatus() {
+        if (
+          !history
+        ) {
+          return
+        }
+
+
+        const lockedIds =
+          new Set<string>()
+
+
+        for (
+          const purchase
+          of history
+            .data
+            .purchases
+        ) {
           if (
-            !cancelled
+            isPurchaseNotificationLocked(
+              companyId,
+              purchase
+                .idPurchase,
+            )
           ) {
-            setError(
-              getHistoryError(
-                requestError,
-              ),
+            lockedIds.add(
+              purchase
+                .idPurchase,
             )
           }
-        },
-      )
-      .finally(
-        () => {
-          if (
-            !cancelled
-          ) {
-            setIsLoading(
-              false,
-            )
-          }
-        },
-      )
+        }
 
-    return () => {
-      cancelled =
-        true
-    }
-  }, [
-    companyId,
-    token,
-  ])
 
+        setNotifiedPurchaseIds(
+          lockedIds,
+        )
+      }
+
+
+      refreshNotificationStatus()
+
+
+      const timer =
+        window.setInterval(
+          refreshNotificationStatus,
+          5_000,
+        )
+
+
+      return () => {
+        window.clearInterval(
+          timer,
+        )
+      }
+    },
+    [
+      companyId,
+      history,
+    ],
+  )
+
+
+  // ===================================================
+  // REMOVER COMPRA DA TELA APÓS CANCELAMENTO
+  // ===================================================
 
   function removePurchase(
-    purchaseId: string,
+    purchaseId:
+      string,
   ) {
     setHistory(
       (
@@ -1169,31 +1559,6 @@ export function PurchaseHistoryPage() {
           return current
         }
 
-        if (
-          current.kind ===
-          'company'
-        ) {
-          return {
-            ...current,
-
-            data: {
-              ...current.data,
-
-              purchases:
-                current
-                  .data
-                  .purchases
-                  .filter(
-                    (
-                      purchase,
-                    ) =>
-                      purchase
-                        .idPurchase !==
-                      purchaseId,
-                  ),
-            },
-          }
-        }
 
         return {
           ...current,
@@ -1214,15 +1579,20 @@ export function PurchaseHistoryPage() {
                     purchaseId,
                 ),
           },
-        }
+        } as PurchaseHistoryResult
       },
     )
   }
 
 
+  // ===================================================
+  // CANCELAR COMPRA
+  // ===================================================
+
   async function cancelPurchase(
     purchase:
       CancellablePurchase,
+
     customerName:
       string,
   ) {
@@ -1234,10 +1604,16 @@ export function PurchaseHistoryPage() {
         .has(
           purchase
             .idPurchase,
+        ) ||
+      notifyingPurchaseIds
+        .has(
+          purchase
+            .idPurchase,
         )
     ) {
       return
     }
+
 
     const confirmed =
       window.confirm(
@@ -1249,9 +1625,11 @@ export function PurchaseHistoryPage() {
         `O progresso de fidelidade já concedido não será alterado.`,
       )
 
+
     if (!confirmed) {
       return
     }
+
 
     setCancellingPurchaseIds(
       (
@@ -1265,16 +1643,21 @@ export function PurchaseHistoryPage() {
         ),
     )
 
+
     try {
       await deletePurchase(
         companyId,
-        purchase.idPurchase,
+        purchase
+          .idPurchase,
         token,
       )
 
+
       removePurchase(
-        purchase.idPurchase,
+        purchase
+          .idPurchase,
       )
+
 
       toast.success(
         'Venda cancelada com sucesso.',
@@ -1290,7 +1673,8 @@ export function PurchaseHistoryPage() {
           404
       ) {
         removePurchase(
-          purchase.idPurchase,
+          purchase
+            .idPurchase,
         )
 
         toast.error(
@@ -1345,6 +1729,373 @@ export function PurchaseHistoryPage() {
   }
 
 
+  // ===================================================
+  // NOTIFICAR CLIENTE PELO WHATSAPP
+  // ===================================================
+
+  async function notifyCustomerAboutPurchase(
+    purchase:
+      NotifiablePurchase,
+
+    customerCpf:
+      string,
+  ) {
+    if (
+      !isAdmin ||
+      !companyId ||
+      !token ||
+      notifyingPurchaseIds
+        .has(
+          purchase
+            .idPurchase,
+        ) ||
+      notifiedPurchaseIds
+        .has(
+          purchase
+            .idPurchase,
+        ) ||
+      cancellingPurchaseIds
+        .has(
+          purchase
+            .idPurchase,
+        )
+    ) {
+      return
+    }
+
+
+    setNotifyingPurchaseIds(
+      (
+        current,
+      ) =>
+        new Set(
+          current,
+        ).add(
+          purchase
+            .idPurchase,
+        ),
+    )
+
+
+    // A janela é aberta antes das requisições.
+    // Isso evita que o navegador bloqueie
+    // o WhatsApp depois dos awaits.
+    const whatsappWindow =
+      window.open(
+        'about:blank',
+        '_blank',
+      )
+
+
+    if (
+      whatsappWindow
+    ) {
+      whatsappWindow.opener =
+        null
+    }
+
+
+    try {
+      const [
+        customer,
+        rewardsResponse,
+      ] =
+        await Promise.all([
+          getCustomerByCpf(
+            companyId,
+            customerCpf,
+            token,
+          ),
+
+          getCustomerRewards(
+            companyId,
+            customerCpf,
+            token,
+          ),
+        ])
+
+
+      // -----------------------------------------------
+      // VALIDAR CONSENTIMENTO
+      // -----------------------------------------------
+
+      if (
+        !customer
+          .whatsappOptIn
+      ) {
+        whatsappWindow
+          ?.close()
+
+        toast.error(
+          'Cliente não autorizou contato por WhatsApp.',
+        )
+
+        return
+      }
+
+
+      // -----------------------------------------------
+      // VALIDAR TELEFONE
+      // -----------------------------------------------
+
+      const phone =
+        normalizeWhatsAppPhone(
+          customer
+            .person
+            .phoneNumber,
+        )
+
+
+      if (!phone) {
+        whatsappWindow
+          ?.close()
+
+        toast.error(
+          'Cliente sem telefone válido para WhatsApp.',
+        )
+
+        return
+      }
+
+
+      // -----------------------------------------------
+      // VERIFICAR RECOMPENSAS
+      // -----------------------------------------------
+
+      const pendingRewards =
+        rewardsResponse
+          .rewards
+          .filter(
+            (
+              reward,
+            ) =>
+              reward
+                .status ===
+              'PENDING',
+          )
+
+
+      const hasAvailableReward =
+        rewardsResponse
+          .rewards
+          .some(
+            (
+              reward,
+            ) =>
+              reward
+                .status ===
+              'AVAILABLE',
+          )
+
+
+      // -----------------------------------------------
+      // ALERTAR USUÁRIO SE EXISTE PENDÊNCIA
+      // -----------------------------------------------
+
+      if (
+        pendingRewards
+          .length >
+        0
+      ) {
+        const pendingText =
+          pendingRewards
+            .length ===
+          1
+            ? '1 recompensa pendente de análise'
+            : `${pendingRewards.length} recompensas pendentes de análise`
+
+
+        const confirmed =
+          window.confirm(
+            `Atenção!\n\n` +
+            `Este cliente possui ${pendingText}.\n\n` +
+            `A mensagem de confirmação da compra não mencionará essa recompensa.\n\n` +
+            `Deseja continuar e abrir somente a mensagem da compra?`,
+          )
+
+
+        if (
+          !confirmed
+        ) {
+          whatsappWindow
+            ?.close()
+
+          return
+        }
+      }
+
+
+      // -----------------------------------------------
+      // DEFINIR MENSAGEM
+      // -----------------------------------------------
+
+      let tone:
+        PurchaseWhatsAppTone
+
+
+      // Recompensas AVAILABLE são comunicadas
+      // exclusivamente pela aba Recompensas.
+      if (
+        hasAvailableReward
+      ) {
+        tone =
+          'CONFIRMATION_ONLY'
+
+      // Se existe PENDING, não insinuamos que
+      // "uma recompensa está se aproximando".
+      } else if (
+        pendingRewards
+          .length >
+        0
+      ) {
+        tone =
+          'NEUTRAL'
+
+      } else {
+        const progress =
+          Number(
+            customer
+              .journey
+              ?.progress ??
+            0,
+          )
+
+
+        tone =
+          getPurchaseWhatsAppTone(
+            progress,
+          )
+      }
+
+
+      const message =
+        buildPurchaseWhatsAppMessage({
+          customerName:
+            customer
+              .person
+              .name,
+
+          purchaseDate:
+            purchase
+              .purchaseDate,
+
+          tone,
+        })
+
+
+      const url =
+        buildWhatsAppUrl(
+          phone,
+          message,
+        )
+
+
+      if (
+        whatsappWindow
+      ) {
+        whatsappWindow
+          .location
+          .href =
+            url
+
+
+        // O clique foi concluído com sucesso.
+        //
+        // A partir daqui começa (ou reinicia)
+        // a janela de 30 minutos em que o botão
+        // continua disponível para novo envio.
+        storePurchaseNotificationClick(
+          companyId,
+          purchase
+            .idPurchase,
+        )
+
+
+        // Durante os 30 minutos o botão precisa
+        // continuar disponível.
+        setNotifiedPurchaseIds(
+          (
+            current,
+          ) => {
+            const next =
+              new Set(
+                current,
+              )
+
+            next.delete(
+              purchase
+                .idPurchase,
+            )
+
+            return next
+          },
+        )
+
+      } else {
+        toast.error(
+          'O navegador bloqueou a abertura do WhatsApp. Permita pop-ups para este site.',
+        )
+      }
+
+    } catch (
+      requestError
+    ) {
+      whatsappWindow
+        ?.close()
+
+
+      if (
+        requestError instanceof
+          ApiError &&
+        requestError.status ===
+          401
+      ) {
+        toast.error(
+          'Sua sessão expirou. Entre novamente.',
+        )
+
+      } else if (
+        requestError instanceof
+          ApiError &&
+        requestError.status ===
+          404
+      ) {
+        toast.error(
+          'Cliente não encontrado.',
+        )
+
+      } else {
+        toast.error(
+          'Não foi possível preparar a mensagem do cliente.',
+        )
+      }
+
+    } finally {
+      setNotifyingPurchaseIds(
+        (
+          current,
+        ) => {
+          const next =
+            new Set(
+              current,
+            )
+
+          next.delete(
+            purchase
+              .idPurchase,
+          )
+
+          return next
+        },
+      )
+    }
+  }
+
+
+  // ===================================================
+  // FILTRAR HISTÓRICO
+  // ===================================================
+
   async function searchHistory(
     event:
       FormEvent<HTMLFormElement>,
@@ -1354,12 +2105,14 @@ export function PurchaseHistoryPage() {
     setError('')
     setCpfError('')
 
+
     const validationError =
       cpf.trim()
         ? getCpfValidationError(
             cpf,
           )
         : ''
+
 
     if (
       validationError
@@ -1371,6 +2124,7 @@ export function PurchaseHistoryPage() {
       return
     }
 
+
     setIsLoading(
       true,
     )
@@ -1378,6 +2132,7 @@ export function PurchaseHistoryPage() {
     setHistory(
       null,
     )
+
 
     try {
       if (
@@ -1389,6 +2144,7 @@ export function PurchaseHistoryPage() {
             cpf,
             token,
           )
+
 
         setHistory({
           kind:
@@ -1403,6 +2159,7 @@ export function PurchaseHistoryPage() {
             companyId,
             token,
           )
+
 
         setHistory({
           kind:
@@ -1473,9 +2230,11 @@ export function PurchaseHistoryPage() {
 
           <input
             id="purchase-history-cpf"
-            value={cpf}
+            value={
+              cpf
+            }
             onChange={(
-              event
+              event,
             ) => {
               setCpf(
                 formatCpf(
@@ -1543,14 +2302,27 @@ export function PurchaseHistoryPage() {
         cancellingPurchaseIds={
           cancellingPurchaseIds
         }
+        notifyingPurchaseIds={
+          notifyingPurchaseIds
+        }
+        notifiedPurchaseIds={
+          notifiedPurchaseIds
+        }
         onCancelPurchase={
           cancelPurchase
+        }
+        onNotifyCustomer={
+          notifyCustomerAboutPurchase
         }
       />
     </section>
   )
 }
 
+
+// =====================================================
+// TABELAS DO HISTÓRICO
+// =====================================================
 
 function PurchaseHistory({
   history:
@@ -1562,7 +2334,13 @@ function PurchaseHistory({
 
   cancellingPurchaseIds,
 
+  notifyingPurchaseIds,
+
+  notifiedPurchaseIds,
+
   onCancelPurchase,
+
+  onNotifyCustomer,
 }: {
   history:
     PurchaseHistoryResult | null
@@ -1576,11 +2354,25 @@ function PurchaseHistory({
   cancellingPurchaseIds:
     ReadonlySet<string>
 
+  notifyingPurchaseIds:
+    ReadonlySet<string>
+
+  notifiedPurchaseIds:
+    ReadonlySet<string>
+
   onCancelPurchase: (
     purchase:
       CancellablePurchase,
 
     customerName:
+      string,
+  ) => Promise<void>
+
+  onNotifyCustomer: (
+    purchase:
+      NotifiablePurchase,
+
+    customerCpf:
       string,
   ) => Promise<void>
 }) {
@@ -1614,9 +2406,11 @@ function PurchaseHistory({
         className="purchase-history"
         aria-label="Compras da empresa"
       >
-        {result.data
+        {result
+          .data
           .purchases
-          .length === 0
+          .length ===
+        0
           ? (
             <p className="empty-state">
               Nenhuma compra registrada até o momento.
@@ -1705,34 +2499,36 @@ function PurchaseHistory({
 
                           {isAdmin && (
                             <td>
-                              <button
-                                className="danger-button purchase-cancel-button"
-                                type="button"
-                                disabled={
+                              <HistoryActions
+                                purchase={
+                                  purchase
+                                }
+                                customerCpf={
+                                  purchase
+                                    .customer
+                                    .cpf
+                                }
+                                customerName={
+                                  purchase
+                                    .customer
+                                    .name
+                                }
+                                cancellingPurchaseIds={
                                   cancellingPurchaseIds
-                                    .has(
-                                      purchase
-                                        .idPurchase,
-                                    )
                                 }
-                                onClick={
-                                  () =>
-                                    onCancelPurchase(
-                                      purchase,
-                                      purchase
-                                        .customer
-                                        .name,
-                                    )
+                                notifyingPurchaseIds={
+                                  notifyingPurchaseIds
                                 }
-                              >
-                                {cancellingPurchaseIds
-                                  .has(
-                                    purchase
-                                      .idPurchase,
-                                  )
-                                  ? 'Cancelando…'
-                                  : 'Cancelar venda'}
-                              </button>
+                                notifiedPurchaseIds={
+                                  notifiedPurchaseIds
+                                }
+                                onCancelPurchase={
+                                  onCancelPurchase
+                                }
+                                onNotifyCustomer={
+                                  onNotifyCustomer
+                                }
+                              />
                             </td>
                           )}
                         </tr>
@@ -1762,12 +2558,16 @@ function PurchaseHistory({
         </p>
 
         <h2 id="purchase-history-title">
-          {history.customer.name}
+          {history
+            .customer
+            .name}
         </h2>
 
         <p>
           {formatCpf(
-            history.customer.cpf,
+            history
+              .customer
+              .cpf,
           )}
         </p>
       </div>
@@ -1775,7 +2575,8 @@ function PurchaseHistory({
 
       {history
         .purchases
-        .length === 0 && (
+        .length ===
+        0 && (
           <p className="empty-state">
             Este cliente ainda não possui compras registradas.
           </p>
@@ -1784,7 +2585,8 @@ function PurchaseHistory({
 
       {history
         .purchases
-        .length > 0 && (
+        .length >
+        0 && (
           <div className="purchase-table-wrapper">
             <table>
               <caption>
@@ -1869,34 +2671,36 @@ function PurchaseHistory({
 
                         {isAdmin && (
                           <td>
-                            <button
-                              className="danger-button purchase-cancel-button"
-                              type="button"
-                              disabled={
+                            <HistoryActions
+                              purchase={
+                                purchase
+                              }
+                              customerCpf={
+                                history
+                                  .customer
+                                  .cpf
+                              }
+                              customerName={
+                                history
+                                  .customer
+                                  .name
+                              }
+                              cancellingPurchaseIds={
                                 cancellingPurchaseIds
-                                  .has(
-                                    purchase
-                                      .idPurchase,
-                                  )
                               }
-                              onClick={
-                                () =>
-                                  onCancelPurchase(
-                                    purchase,
-                                    history
-                                      .customer
-                                      .name,
-                                  )
+                              notifyingPurchaseIds={
+                                notifyingPurchaseIds
                               }
-                            >
-                              {cancellingPurchaseIds
-                                .has(
-                                  purchase
-                                    .idPurchase,
-                                )
-                                ? 'Cancelando…'
-                                : 'Cancelar venda'}
-                            </button>
+                              notifiedPurchaseIds={
+                                notifiedPurchaseIds
+                              }
+                              onCancelPurchase={
+                                onCancelPurchase
+                              }
+                              onNotifyCustomer={
+                                onNotifyCustomer
+                              }
+                            />
                           </td>
                         )}
                       </tr>
@@ -1911,6 +2715,134 @@ function PurchaseHistory({
 }
 
 
+function HistoryActions({
+  purchase,
+
+  customerCpf,
+
+  customerName,
+
+  cancellingPurchaseIds,
+
+  notifyingPurchaseIds,
+
+  notifiedPurchaseIds,
+
+  onCancelPurchase,
+
+  onNotifyCustomer,
+}: {
+  purchase:
+    CancellablePurchase
+
+  customerCpf:
+    string
+
+  customerName:
+    string
+
+  cancellingPurchaseIds:
+    ReadonlySet<string>
+
+  notifyingPurchaseIds:
+    ReadonlySet<string>
+
+  notifiedPurchaseIds:
+    ReadonlySet<string>
+
+  onCancelPurchase: (
+    purchase:
+      CancellablePurchase,
+
+    customerName:
+      string,
+  ) => Promise<void>
+
+  onNotifyCustomer: (
+    purchase:
+      NotifiablePurchase,
+
+    customerCpf:
+      string,
+  ) => Promise<void>
+}) {
+  const isCancelling =
+    cancellingPurchaseIds
+      .has(
+        purchase
+          .idPurchase,
+      )
+
+
+  const isNotifying =
+    notifyingPurchaseIds
+      .has(
+        purchase
+          .idPurchase,
+      )
+
+
+  const isNotified =
+    notifiedPurchaseIds
+      .has(
+        purchase
+          .idPurchase,
+      )
+
+
+  return (
+    <div className="customer-actions">
+      <button
+        className="secondary-button purchase-cancel-button"
+        type="button"
+        disabled={
+          isCancelling ||
+          isNotifying ||
+          isNotified
+        }
+        onClick={
+          () =>
+            void onNotifyCustomer(
+              purchase,
+              customerCpf,
+            )
+        }
+      >
+        {isNotifying
+          ? 'Preparando…'
+          : isNotified
+            ? 'Notificado'
+            : 'Notificar cliente'}
+      </button>
+
+      <button
+        className="danger-button purchase-cancel-button"
+        type="button"
+        disabled={
+          isCancelling ||
+          isNotifying
+        }
+        onClick={
+          () =>
+            void onCancelPurchase(
+              purchase,
+              customerName,
+            )
+        }
+      >
+        {isCancelling
+          ? 'Cancelando…'
+          : 'Cancelar venda'}
+      </button>
+    </div>
+  )
+}
+
+
+// =====================================================
+// FORMATAÇÃO
+// =====================================================
+
 function formatAmountInput(
   value: string,
 ) {
@@ -1919,6 +2851,7 @@ function formatAmountInput(
       /\D/g,
       '',
     )
+
 
   return digits
     ? new Intl.NumberFormat(
@@ -1948,6 +2881,7 @@ function amountToNumber(
       /\D/g,
       '',
     )
+
 
   return digits
     ? Number(
@@ -1998,11 +2932,15 @@ function formatDateTime(
 }
 
 
+// =====================================================
+// ERROS
+// =====================================================
+
 function getPurchaseError(
   error: unknown,
   action:
-    'search' |
-    'create',
+    | 'search'
+    | 'create',
 ) {
   if (
     error instanceof
@@ -2018,12 +2956,14 @@ function getPurchaseError(
         : 'Informe um CPF válido.'
     }
 
+
     if (
       error.status ===
       401
     ) {
       return 'Sua sessão expirou. Entre novamente.'
     }
+
 
     if (
       error.status ===
@@ -2032,6 +2972,7 @@ function getPurchaseError(
       return 'Você não possui permissão para registrar compras nesta empresa.'
     }
 
+
     if (
       error.status ===
       404
@@ -2039,6 +2980,7 @@ function getPurchaseError(
       return 'Cliente não encontrado nesta empresa.'
     }
   }
+
 
   return 'Não foi possível concluir a operação agora. Verifique sua conexão e tente novamente.'
 }
@@ -2058,12 +3000,14 @@ function getHistoryError(
       return 'Sua sessão expirou. Entre novamente.'
     }
 
+
     if (
       error.status ===
       403
     ) {
       return 'Você não possui permissão para consultar compras nesta empresa.'
     }
+
 
     if (
       error.status ===
@@ -2072,6 +3016,7 @@ function getHistoryError(
       return 'Cliente não encontrado nesta empresa.'
     }
   }
+
 
   return 'Não foi possível carregar o histórico de compras.'
 }

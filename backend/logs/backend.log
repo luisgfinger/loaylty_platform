@@ -2053,3 +2053,524 @@
 {"level":30,"time":1792496399141,"pid":13440,"hostname":"SUPORTE","reqId":"req-1l","req":{"method":"GET","url":"/companies/1","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62467},"msg":"incoming request"}
 {"level":30,"time":1792496399149,"pid":13440,"hostname":"SUPORTE","reqId":"req-1l","res":{"statusCode":200},"responseTime":7.494300007820129,"msg":"request completed"}
 {"level":30,"time":1792497271761,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792498161826,"pid":13440,"hostname":"SUPORTE","reqId":"req-1m","req":{"method":"POST","url":"/auth/login","host":"localhost","remoteAddress":"127.0.0.1","remotePort":65436},"msg":"incoming request"}
+{"level":30,"time":1792498162220,"pid":13440,"hostname":"SUPORTE","reqId":"req-1m","res":{"statusCode":200},"responseTime":382.59790003299713,"msg":"request completed"}
+{"level":30,"time":1792498163739,"pid":13440,"hostname":"SUPORTE","reqId":"req-1n","req":{"method":"GET","url":"/companies/1/purchases","host":"localhost","remoteAddress":"127.0.0.1","remotePort":65436},"msg":"incoming request"}
+{"level":30,"time":1792498163757,"pid":13440,"hostname":"SUPORTE","reqId":"req-1n","res":{"statusCode":200},"responseTime":18.633000016212463,"msg":"request completed"}
+{"level":30,"time":1792500869329,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792504469388,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792508069404,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792511669425,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792515269488,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792518869806,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792522470340,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792526069306,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792529669432,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792533269243,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792536869251,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792540469246,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792544069389,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792547669352,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792551832099,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792555432027,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792559032079,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792562632047,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792566232174,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792569832819,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792573432080,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792577032076,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792580632077,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792584232079,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792587832161,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792591432198,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792595032224,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792595725452,"pid":13440,"hostname":"SUPORTE","reqId":"req-1o","req":{"method":"POST","url":"/auth/login","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59677},"msg":"incoming request"}
+{"level":30,"time":1792595725795,"pid":13440,"hostname":"SUPORTE","reqId":"req-1o","res":{"statusCode":200},"responseTime":335.30059999227524,"msg":"request completed"}
+{"level":30,"time":1792595731137,"pid":13440,"hostname":"SUPORTE","reqId":"req-1p","req":{"method":"GET","url":"/companies/1/customers/03047244910","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59677},"msg":"incoming request"}
+{"level":30,"time":1792595731236,"pid":13440,"hostname":"SUPORTE","reqId":"req-1p","res":{"statusCode":200},"responseTime":98.45219999551773,"msg":"request completed"}
+{"level":30,"time":1792595749020,"pid":13440,"hostname":"SUPORTE","reqId":"req-1q","req":{"method":"POST","url":"/companies/1/purchases","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59677},"msg":"incoming request"}
+{"level":30,"time":1792595749146,"pid":13440,"hostname":"SUPORTE","reqId":"req-1q","res":{"statusCode":201},"responseTime":125.42659997940063,"msg":"request completed"}
+{"level":30,"time":1792598632124,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792602232119,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792605832151,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792608605309,"pid":13440,"hostname":"SUPORTE","reqId":"req-1r","req":{"method":"POST","url":"/auth/login","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62899},"msg":"incoming request"}
+{"level":30,"time":1792608605599,"pid":13440,"hostname":"SUPORTE","reqId":"req-1r","res":{"statusCode":200},"responseTime":289.6624000072479,"msg":"request completed"}
+{"level":30,"time":1792608608155,"pid":13440,"hostname":"SUPORTE","reqId":"req-1s","req":{"method":"GET","url":"/companies/1/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62899},"msg":"incoming request"}
+{"level":30,"time":1792608608161,"pid":13440,"hostname":"SUPORTE","reqId":"req-1t","req":{"method":"GET","url":"/companies/1/reward-categories","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62900},"msg":"incoming request"}
+{"level":30,"time":1792608608170,"pid":13440,"hostname":"SUPORTE","reqId":"req-1t","res":{"statusCode":200},"responseTime":9.557999968528748,"msg":"request completed"}
+{"level":30,"time":1792608608172,"pid":13440,"hostname":"SUPORTE","reqId":"req-1s","res":{"statusCode":200},"responseTime":15.811599969863892,"msg":"request completed"}
+{"level":30,"time":1792608608924,"pid":13440,"hostname":"SUPORTE","reqId":"req-1u","req":{"method":"GET","url":"/companies/1/customer-rewards/pending","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62899},"msg":"incoming request"}
+{"level":30,"time":1792608609185,"pid":13440,"hostname":"SUPORTE","reqId":"req-1u","res":{"statusCode":200},"responseTime":260.59950000047684,"msg":"request completed"}
+{"level":30,"time":1792608613708,"pid":13440,"hostname":"SUPORTE","reqId":"req-1v","req":{"method":"GET","url":"/companies/1/purchases","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62899},"msg":"incoming request"}
+{"level":30,"time":1792608613717,"pid":13440,"hostname":"SUPORTE","reqId":"req-1v","res":{"statusCode":200},"responseTime":9.257099986076355,"msg":"request completed"}
+{"level":30,"time":1792608628020,"pid":13440,"hostname":"SUPORTE","reqId":"req-1w","req":{"method":"GET","url":"/companies/1/customers","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62899},"msg":"incoming request"}
+{"level":30,"time":1792608628032,"pid":13440,"hostname":"SUPORTE","reqId":"req-1w","res":{"statusCode":200},"responseTime":11.180099964141846,"msg":"request completed"}
+{"level":30,"time":1792608630569,"pid":13440,"hostname":"SUPORTE","reqId":"req-1x","req":{"method":"GET","url":"/companies/1/customers/03047244910","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62899},"msg":"incoming request"}
+{"level":30,"time":1792608630577,"pid":13440,"hostname":"SUPORTE","reqId":"req-1x","res":{"statusCode":200},"responseTime":8.766800045967102,"msg":"request completed"}
+{"level":30,"time":1792608630582,"pid":13440,"hostname":"SUPORTE","reqId":"req-1y","req":{"method":"GET","url":"/companies/1/customers/03047244910/cycles","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62899},"msg":"incoming request"}
+{"level":30,"time":1792608630583,"pid":13440,"hostname":"SUPORTE","reqId":"req-1z","req":{"method":"GET","url":"/companies/1/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62900},"msg":"incoming request"}
+{"level":30,"time":1792608630585,"pid":13440,"hostname":"SUPORTE","reqId":"req-20","req":{"method":"GET","url":"/companies/1/customers/03047244910/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62916},"msg":"incoming request"}
+{"level":30,"time":1792608630590,"pid":13440,"hostname":"SUPORTE","reqId":"req-1z","res":{"statusCode":200},"responseTime":7.2408000230789185,"msg":"request completed"}
+{"level":30,"time":1792608630591,"pid":13440,"hostname":"SUPORTE","reqId":"req-1y","res":{"statusCode":200},"responseTime":9.303099989891052,"msg":"request completed"}
+{"level":30,"time":1792608630594,"pid":13440,"hostname":"SUPORTE","reqId":"req-20","res":{"statusCode":200},"responseTime":8.70219999551773,"msg":"request completed"}
+{"level":30,"time":1792609432129,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792610189312,"pid":13440,"hostname":"SUPORTE","reqId":"req-21","req":{"method":"GET","url":"/companies/1/purchases","host":"localhost","remoteAddress":"127.0.0.1","remotePort":63712},"msg":"incoming request"}
+{"level":30,"time":1792610189324,"pid":13440,"hostname":"SUPORTE","reqId":"req-21","res":{"statusCode":200},"responseTime":12.05510002374649,"msg":"request completed"}
+{"level":30,"time":1792613032276,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792616632422,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792620232162,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792623832219,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792627432172,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792631032206,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792634632246,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792638232360,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792641832201,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792645432494,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792649032215,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792652632302,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792656232237,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792659832258,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792663432260,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792667032270,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792668186302,"pid":13440,"hostname":"SUPORTE","reqId":"req-22","req":{"method":"POST","url":"/auth/login","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53587},"msg":"incoming request"}
+{"level":30,"time":1792668186614,"pid":13440,"hostname":"SUPORTE","reqId":"req-22","res":{"statusCode":200},"responseTime":309.54390001296997,"msg":"request completed"}
+{"level":30,"time":1792668189501,"pid":13440,"hostname":"SUPORTE","reqId":"req-23","req":{"method":"GET","url":"/companies/1/reward-categories","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53587},"msg":"incoming request"}
+{"level":30,"time":1792668189532,"pid":13440,"hostname":"SUPORTE","reqId":"req-24","req":{"method":"GET","url":"/companies/1/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53588},"msg":"incoming request"}
+{"level":30,"time":1792668189539,"pid":13440,"hostname":"SUPORTE","reqId":"req-23","res":{"statusCode":200},"responseTime":38.22889995574951,"msg":"request completed"}
+{"level":30,"time":1792668189541,"pid":13440,"hostname":"SUPORTE","reqId":"req-24","res":{"statusCode":200},"responseTime":8.673400044441223,"msg":"request completed"}
+{"level":30,"time":1792668190449,"pid":13440,"hostname":"SUPORTE","reqId":"req-25","req":{"method":"GET","url":"/companies/1/customer-rewards/pending","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53588},"msg":"incoming request"}
+{"level":30,"time":1792668190463,"pid":13440,"hostname":"SUPORTE","reqId":"req-25","res":{"statusCode":200},"responseTime":14.506900012493134,"msg":"request completed"}
+{"level":30,"time":1792668193453,"pid":13440,"hostname":"SUPORTE","reqId":"req-26","req":{"method":"GET","url":"/companies/1/customers","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53588},"msg":"incoming request"}
+{"level":30,"time":1792668193464,"pid":13440,"hostname":"SUPORTE","reqId":"req-26","res":{"statusCode":200},"responseTime":10.615399956703186,"msg":"request completed"}
+{"level":30,"time":1792668196090,"pid":13440,"hostname":"SUPORTE","reqId":"req-27","req":{"method":"GET","url":"/companies/1/customers/03047244910","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53588},"msg":"incoming request"}
+{"level":30,"time":1792668196101,"pid":13440,"hostname":"SUPORTE","reqId":"req-27","res":{"statusCode":200},"responseTime":10.841000020503998,"msg":"request completed"}
+{"level":30,"time":1792668196118,"pid":13440,"hostname":"SUPORTE","reqId":"req-28","req":{"method":"GET","url":"/companies/1/customers/03047244910/cycles","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53588},"msg":"incoming request"}
+{"level":30,"time":1792668196120,"pid":13440,"hostname":"SUPORTE","reqId":"req-29","req":{"method":"GET","url":"/companies/1/customers/03047244910/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53587},"msg":"incoming request"}
+{"level":30,"time":1792668196124,"pid":13440,"hostname":"SUPORTE","reqId":"req-2a","req":{"method":"GET","url":"/companies/1/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53590},"msg":"incoming request"}
+{"level":30,"time":1792668196135,"pid":13440,"hostname":"SUPORTE","reqId":"req-2a","res":{"statusCode":200},"responseTime":10.726999998092651,"msg":"request completed"}
+{"level":30,"time":1792668196136,"pid":13440,"hostname":"SUPORTE","reqId":"req-28","res":{"statusCode":200},"responseTime":17.469999969005585,"msg":"request completed"}
+{"level":30,"time":1792668196138,"pid":13440,"hostname":"SUPORTE","reqId":"req-29","res":{"statusCode":200},"responseTime":17.706200003623962,"msg":"request completed"}
+{"level":30,"time":1792668204524,"pid":13440,"hostname":"SUPORTE","reqId":"req-2b","req":{"method":"GET","url":"/companies/1/purchases","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53587},"msg":"incoming request"}
+{"level":30,"time":1792668204536,"pid":13440,"hostname":"SUPORTE","reqId":"req-2b","res":{"statusCode":200},"responseTime":11.130599975585938,"msg":"request completed"}
+{"level":30,"time":1792668221746,"pid":13440,"hostname":"SUPORTE","reqId":"req-2c","req":{"method":"GET","url":"/companies/1/customers","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53587},"msg":"incoming request"}
+{"level":30,"time":1792668221756,"pid":13440,"hostname":"SUPORTE","reqId":"req-2c","res":{"statusCode":200},"responseTime":9.742299973964691,"msg":"request completed"}
+{"level":30,"time":1792669372295,"pid":13440,"hostname":"SUPORTE","reqId":"req-2d","req":{"method":"POST","url":"/auth/login","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53960},"msg":"incoming request"}
+{"level":30,"time":1792669372688,"pid":13440,"hostname":"SUPORTE","reqId":"req-2d","res":{"statusCode":200},"responseTime":385.5384999513626,"msg":"request completed"}
+{"level":30,"time":1792669375545,"pid":13440,"hostname":"SUPORTE","reqId":"req-2e","req":{"method":"GET","url":"/companies/1/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53960},"msg":"incoming request"}
+{"level":30,"time":1792669375550,"pid":13440,"hostname":"SUPORTE","reqId":"req-2f","req":{"method":"GET","url":"/companies/1/reward-categories","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53961},"msg":"incoming request"}
+{"level":30,"time":1792669375560,"pid":13440,"hostname":"SUPORTE","reqId":"req-2e","res":{"statusCode":200},"responseTime":15.073899984359741,"msg":"request completed"}
+{"level":30,"time":1792669375562,"pid":13440,"hostname":"SUPORTE","reqId":"req-2f","res":{"statusCode":200},"responseTime":11.994599997997284,"msg":"request completed"}
+{"level":30,"time":1792669376485,"pid":13440,"hostname":"SUPORTE","reqId":"req-2g","req":{"method":"GET","url":"/companies/1/customer-rewards/pending","host":"localhost","remoteAddress":"127.0.0.1","remotePort":53961},"msg":"incoming request"}
+{"level":30,"time":1792669376498,"pid":13440,"hostname":"SUPORTE","reqId":"req-2g","res":{"statusCode":200},"responseTime":12.675000011920929,"msg":"request completed"}
+{"level":30,"time":1792670632323,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792671161328,"pid":13440,"hostname":"SUPORTE","reqId":"req-2h","req":{"method":"GET","url":"/auth/me","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54365},"msg":"incoming request"}
+{"level":30,"time":1792671161354,"pid":13440,"hostname":"SUPORTE","reqId":"req-2h","res":{"statusCode":200},"responseTime":23.289600014686584,"msg":"request completed"}
+{"level":30,"time":1792671161360,"pid":13440,"hostname":"SUPORTE","reqId":"req-2i","req":{"method":"GET","url":"/companies/1/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54365},"msg":"incoming request"}
+{"level":30,"time":1792671161366,"pid":13440,"hostname":"SUPORTE","reqId":"req-2j","req":{"method":"GET","url":"/companies/1/reward-categories","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54366},"msg":"incoming request"}
+{"level":30,"time":1792671161511,"pid":13440,"hostname":"SUPORTE","reqId":"req-2j","res":{"statusCode":200},"responseTime":144.5877999663353,"msg":"request completed"}
+{"level":30,"time":1792671161512,"pid":13440,"hostname":"SUPORTE","reqId":"req-2i","res":{"statusCode":200},"responseTime":151.34149998426437,"msg":"request completed"}
+{"level":30,"time":1792671167821,"pid":13440,"hostname":"SUPORTE","reqId":"req-2k","req":{"method":"GET","url":"/companies/1/customer-rewards/pending","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54365},"msg":"incoming request"}
+{"level":30,"time":1792671167855,"pid":13440,"hostname":"SUPORTE","reqId":"req-2k","res":{"statusCode":200},"responseTime":34.03049999475479,"msg":"request completed"}
+{"level":30,"time":1792671169537,"pid":13440,"hostname":"SUPORTE","reqId":"req-2l","req":{"method":"GET","url":"/companies/1/purchases","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54365},"msg":"incoming request"}
+{"level":30,"time":1792671169571,"pid":13440,"hostname":"SUPORTE","reqId":"req-2l","res":{"statusCode":200},"responseTime":33.63389998674393,"msg":"request completed"}
+{"level":30,"time":1792671188217,"pid":13440,"hostname":"SUPORTE","reqId":"req-2m","req":{"method":"GET","url":"/companies/1/customers/03047244910","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54365},"msg":"incoming request"}
+{"level":30,"time":1792671188218,"pid":13440,"hostname":"SUPORTE","reqId":"req-2n","req":{"method":"GET","url":"/companies/1/customers/03047244910/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54366},"msg":"incoming request"}
+{"level":30,"time":1792671188256,"pid":13440,"hostname":"SUPORTE","reqId":"req-2m","res":{"statusCode":200},"responseTime":39.07630002498627,"msg":"request completed"}
+{"level":30,"time":1792671188258,"pid":13440,"hostname":"SUPORTE","reqId":"req-2n","res":{"statusCode":200},"responseTime":39.51399999856949,"msg":"request completed"}
+{"level":30,"time":1792671298587,"pid":13440,"hostname":"SUPORTE","reqId":"req-2o","req":{"method":"GET","url":"/companies/1/customers/03047244910","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54418},"msg":"incoming request"}
+{"level":30,"time":1792671298590,"pid":13440,"hostname":"SUPORTE","reqId":"req-2p","req":{"method":"GET","url":"/companies/1/customers/03047244910/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54417},"msg":"incoming request"}
+{"level":30,"time":1792671298606,"pid":13440,"hostname":"SUPORTE","reqId":"req-2o","res":{"statusCode":200},"responseTime":18.501800000667572,"msg":"request completed"}
+{"level":30,"time":1792671298607,"pid":13440,"hostname":"SUPORTE","reqId":"req-2p","res":{"statusCode":200},"responseTime":16.80750000476837,"msg":"request completed"}
+{"level":30,"time":1792671547351,"pid":13440,"hostname":"SUPORTE","reqId":"req-2q","req":{"method":"POST","url":"/auth/login","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54559},"msg":"incoming request"}
+{"level":30,"time":1792671547774,"pid":13440,"hostname":"SUPORTE","reqId":"req-2q","res":{"statusCode":200},"responseTime":414.52409994602203,"msg":"request completed"}
+{"level":30,"time":1792671548947,"pid":13440,"hostname":"SUPORTE","reqId":"req-2r","req":{"method":"GET","url":"/companies/1/purchases","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54559},"msg":"incoming request"}
+{"level":30,"time":1792671548971,"pid":13440,"hostname":"SUPORTE","reqId":"req-2r","res":{"statusCode":200},"responseTime":23.62090003490448,"msg":"request completed"}
+{"level":30,"time":1792671552244,"pid":13440,"hostname":"SUPORTE","reqId":"req-2s","req":{"method":"GET","url":"/auth/me","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54559},"msg":"incoming request"}
+{"level":30,"time":1792671552248,"pid":13440,"hostname":"SUPORTE","reqId":"req-2s","res":{"statusCode":200},"responseTime":3.119599997997284,"msg":"request completed"}
+{"level":30,"time":1792671552253,"pid":13440,"hostname":"SUPORTE","reqId":"req-2t","req":{"method":"GET","url":"/companies/1/purchases","host":"localhost","remoteAddress":"127.0.0.1","remotePort":54559},"msg":"incoming request"}
+{"level":30,"time":1792671552264,"pid":13440,"hostname":"SUPORTE","reqId":"req-2t","res":{"statusCode":200},"responseTime":11.690299987792969,"msg":"request completed"}
+{"level":30,"time":1792673631959,"pid":13440,"hostname":"SUPORTE","reqId":"req-2u","req":{"method":"GET","url":"/auth/me","host":"localhost","remoteAddress":"127.0.0.1","remotePort":55018},"msg":"incoming request"}
+{"level":30,"time":1792673631963,"pid":13440,"hostname":"SUPORTE","reqId":"req-2u","res":{"statusCode":200},"responseTime":4.10589998960495,"msg":"request completed"}
+{"level":30,"time":1792673631968,"pid":13440,"hostname":"SUPORTE","reqId":"req-2v","req":{"method":"GET","url":"/companies/1/purchases","host":"localhost","remoteAddress":"127.0.0.1","remotePort":55018},"msg":"incoming request"}
+{"level":30,"time":1792673631974,"pid":13440,"hostname":"SUPORTE","reqId":"req-2v","res":{"statusCode":200},"responseTime":5.681699991226196,"msg":"request completed"}
+{"level":30,"time":1792674232375,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792677832934,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792681432399,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792685032384,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792688632366,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792692232490,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792695832845,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792699432411,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792703032385,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792706632370,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792710232436,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792749578736,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792753166722,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792755721879,"pid":13440,"hostname":"SUPORTE","reqId":"req-2w","req":{"method":"POST","url":"/auth/login","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":50434},"msg":"incoming request"}
+{"level":30,"time":1792755722377,"pid":13440,"hostname":"SUPORTE","reqId":"req-2w","res":{"statusCode":401},"responseTime":458.10549998283386,"msg":"request completed"}
+{"level":30,"time":1792755808142,"pid":13440,"hostname":"SUPORTE","reqId":"req-2x","req":{"method":"POST","url":"/auth/login","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":50452},"msg":"incoming request"}
+{"level":30,"time":1792755808432,"pid":13440,"hostname":"SUPORTE","reqId":"req-2x","res":{"statusCode":200},"responseTime":289.72210001945496,"msg":"request completed"}
+{"level":30,"time":1792756766747,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792760366836,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792763967100,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792767566582,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792769953294,"pid":13440,"hostname":"SUPORTE","reqId":"req-2y","req":{"method":"POST","url":"/auth/login","host":"localhost","remoteAddress":"127.0.0.1","remotePort":56057},"msg":"incoming request"}
+{"level":30,"time":1792769953634,"pid":13440,"hostname":"SUPORTE","reqId":"req-2y","res":{"statusCode":200},"responseTime":315.1783000230789,"msg":"request completed"}
+{"level":30,"time":1792769955561,"pid":13440,"hostname":"SUPORTE","reqId":"req-2z","req":{"method":"GET","url":"/companies/1/customers","host":"localhost","remoteAddress":"127.0.0.1","remotePort":56057},"msg":"incoming request"}
+{"level":30,"time":1792769955574,"pid":13440,"hostname":"SUPORTE","reqId":"req-2z","res":{"statusCode":200},"responseTime":11.490100026130676,"msg":"request completed"}
+{"level":30,"time":1792769965916,"pid":13440,"hostname":"SUPORTE","reqId":"req-30","req":{"method":"GET","url":"/companies/1/purchases","host":"localhost","remoteAddress":"127.0.0.1","remotePort":56057},"msg":"incoming request"}
+{"level":30,"time":1792769965928,"pid":13440,"hostname":"SUPORTE","reqId":"req-30","res":{"statusCode":200},"responseTime":11.413899898529053,"msg":"request completed"}
+{"level":30,"time":1792771166595,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792774766609,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792778366607,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792781966687,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792785566629,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792789166889,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792792766876,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792796366658,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792799966914,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792803566665,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792836129476,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792839727027,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792843327016,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792846927040,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792850526950,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792854126963,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792857726986,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792861327540,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792864927022,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792868527006,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792872127053,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792875726986,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792879327509,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792882927010,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792886527013,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792890127022,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792893727034,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792897327148,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792900927188,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792904527191,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792908127097,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792911727177,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792915327171,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792918927146,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792922527141,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792926127713,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792929727165,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792933327269,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792936927249,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792940527212,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792944127258,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792947727220,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792951327224,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792954927268,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792958527354,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1792962127227,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793008595648,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793012183777,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793015784391,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793019383892,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793022983859,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793026583796,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793030183796,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793033783869,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793037383698,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793039059698,"pid":13440,"hostname":"SUPORTE","reqId":"req-31","req":{"method":"POST","url":"/auth/login","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":50232},"msg":"incoming request"}
+{"level":30,"time":1793039060049,"pid":13440,"hostname":"SUPORTE","reqId":"req-31","res":{"statusCode":200},"responseTime":320.1147999763489,"msg":"request completed"}
+{"level":30,"time":1793039061677,"pid":13440,"hostname":"SUPORTE","reqId":"req-32","req":{"method":"GET","url":"/companies/1/purchases","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":50232},"msg":"incoming request"}
+{"level":30,"time":1793039061711,"pid":13440,"hostname":"SUPORTE","reqId":"req-32","res":{"statusCode":200},"responseTime":33.19849991798401,"msg":"request completed"}
+{"level":30,"time":1793039294538,"pid":13440,"hostname":"SUPORTE","reqId":"req-33","req":{"method":"GET","url":"/auth/me","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":50267},"msg":"incoming request"}
+{"level":30,"time":1793039294542,"pid":13440,"hostname":"SUPORTE","reqId":"req-33","res":{"statusCode":200},"responseTime":3.433899998664856,"msg":"request completed"}
+{"level":30,"time":1793039294548,"pid":13440,"hostname":"SUPORTE","reqId":"req-34","req":{"method":"GET","url":"/companies/1/purchases","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":50267},"msg":"incoming request"}
+{"level":30,"time":1793039294555,"pid":13440,"hostname":"SUPORTE","reqId":"req-34","res":{"statusCode":200},"responseTime":7.740700006484985,"msg":"request completed"}
+{"level":30,"time":1793039357240,"pid":13440,"hostname":"SUPORTE","reqId":"req-35","req":{"method":"GET","url":"/auth/me","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":50267},"msg":"incoming request"}
+{"level":30,"time":1793039357242,"pid":13440,"hostname":"SUPORTE","reqId":"req-35","res":{"statusCode":200},"responseTime":2.430199980735779,"msg":"request completed"}
+{"level":30,"time":1793039357260,"pid":13440,"hostname":"SUPORTE","reqId":"req-36","req":{"method":"GET","url":"/companies/1/purchases","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":50267},"msg":"incoming request"}
+{"level":30,"time":1793039357266,"pid":13440,"hostname":"SUPORTE","reqId":"req-36","res":{"statusCode":200},"responseTime":5.514699935913086,"msg":"request completed"}
+{"level":30,"time":1793040983701,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793044583817,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793048183822,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793051783853,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793055383960,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793058983922,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793062583842,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793066183754,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793069783758,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793073383837,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793076983769,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793080583777,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793084183844,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793087784074,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793091384013,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793094984027,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793098583818,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793102183824,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793105783957,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793106489133,"pid":13440,"hostname":"SUPORTE","reqId":"req-37","req":{"method":"POST","url":"/auth/login","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":53937},"msg":"incoming request"}
+{"level":30,"time":1793106489509,"pid":13440,"hostname":"SUPORTE","reqId":"req-37","res":{"statusCode":401},"responseTime":372.88960003852844,"msg":"request completed"}
+{"level":30,"time":1793106504199,"pid":13440,"hostname":"SUPORTE","reqId":"req-38","req":{"method":"POST","url":"/auth/login","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":53937},"msg":"incoming request"}
+{"level":30,"time":1793106504468,"pid":13440,"hostname":"SUPORTE","reqId":"req-38","res":{"statusCode":401},"responseTime":268.90750002861023,"msg":"request completed"}
+{"level":30,"time":1793106507006,"pid":13440,"hostname":"SUPORTE","reqId":"req-39","req":{"method":"POST","url":"/auth/login","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":53937},"msg":"incoming request"}
+{"level":30,"time":1793106507294,"pid":13440,"hostname":"SUPORTE","reqId":"req-39","res":{"statusCode":200},"responseTime":287.2462999820709,"msg":"request completed"}
+{"level":30,"time":1793106528626,"pid":13440,"hostname":"SUPORTE","reqId":"req-3a","req":{"method":"GET","url":"/companies/1/customers/05656795977","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":53937},"msg":"incoming request"}
+{"level":30,"time":1793106528642,"pid":13440,"hostname":"SUPORTE","reqId":"req-3a","res":{"statusCode":200},"responseTime":16.5106999874115,"msg":"request completed"}
+{"level":30,"time":1793106547820,"pid":13440,"hostname":"SUPORTE","reqId":"req-3b","req":{"method":"POST","url":"/companies/1/purchases","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":53937},"msg":"incoming request"}
+{"level":30,"time":1793106548116,"pid":13440,"hostname":"SUPORTE","reqId":"req-3b","res":{"statusCode":201},"responseTime":296.0058000087738,"msg":"request completed"}
+{"level":30,"time":1793109383898,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793112984685,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793116584075,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793120184290,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793123784089,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793127384145,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793127904955,"pid":13440,"hostname":"SUPORTE","reqId":"req-3c","req":{"method":"POST","url":"/auth/login","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59680},"msg":"incoming request"}
+{"level":30,"time":1793127905340,"pid":13440,"hostname":"SUPORTE","reqId":"req-3c","res":{"statusCode":200},"responseTime":381.18130004405975,"msg":"request completed"}
+{"level":30,"time":1793127907151,"pid":13440,"hostname":"SUPORTE","reqId":"req-3d","req":{"method":"GET","url":"/companies/1/purchases","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59680},"msg":"incoming request"}
+{"level":30,"time":1793127907191,"pid":13440,"hostname":"SUPORTE","reqId":"req-3d","res":{"statusCode":200},"responseTime":40.21740007400513,"msg":"request completed"}
+{"level":30,"time":1793127912780,"pid":13440,"hostname":"SUPORTE","reqId":"req-3e","req":{"method":"GET","url":"/companies/1/customers/05656795977/rewards","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59680},"msg":"incoming request"}
+{"level":30,"time":1793127912783,"pid":13440,"hostname":"SUPORTE","reqId":"req-3f","req":{"method":"GET","url":"/companies/1/customers/05656795977","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59681},"msg":"incoming request"}
+{"level":30,"time":1793127912844,"pid":13440,"hostname":"SUPORTE","reqId":"req-3f","res":{"statusCode":200},"responseTime":61.19260001182556,"msg":"request completed"}
+{"level":30,"time":1793127912847,"pid":13440,"hostname":"SUPORTE","reqId":"req-3e","res":{"statusCode":200},"responseTime":67.07929992675781,"msg":"request completed"}
+{"level":30,"time":1793127947097,"pid":13440,"hostname":"SUPORTE","reqId":"req-3g","req":{"method":"GET","url":"/auth/me","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59680},"msg":"incoming request"}
+{"level":30,"time":1793127947101,"pid":13440,"hostname":"SUPORTE","reqId":"req-3g","res":{"statusCode":200},"responseTime":3.3874000310897827,"msg":"request completed"}
+{"level":30,"time":1793127947118,"pid":13440,"hostname":"SUPORTE","reqId":"req-3h","req":{"method":"GET","url":"/companies/1/purchases","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59680},"msg":"incoming request"}
+{"level":30,"time":1793127947125,"pid":13440,"hostname":"SUPORTE","reqId":"req-3h","res":{"statusCode":200},"responseTime":6.8039000034332275,"msg":"request completed"}
+{"level":30,"time":1793130983897,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793134584156,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793138184208,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793141784187,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793145383941,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793148983938,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793152584025,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793156183964,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793159784191,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793163383977,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793166983994,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793170584004,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793174184059,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793177784019,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793181384472,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793184984038,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793188584042,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793192184291,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793195784080,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793199384265,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793202984368,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793206584102,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793210184345,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793213784284,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793217384503,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793220984361,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793224584478,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793228184810,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793231784130,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793235384142,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793238984148,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793242584154,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793246184163,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793249784172,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793253384176,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793256984240,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793260584229,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793264184212,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793267784230,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793271384216,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793274984562,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793278584350,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793282184242,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793285784262,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793289384358,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793292984487,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793294244548,"pid":13440,"hostname":"SUPORTE","reqId":"req-3i","req":{"method":"POST","url":"/auth/login","host":"localhost","remoteAddress":"127.0.0.1","remotePort":57832},"msg":"incoming request"}
+{"level":30,"time":1793294244970,"pid":13440,"hostname":"SUPORTE","reqId":"req-3i","res":{"statusCode":200},"responseTime":416.48310017585754,"msg":"request completed"}
+{"level":30,"time":1793294246277,"pid":13440,"hostname":"SUPORTE","reqId":"req-3j","req":{"method":"GET","url":"/companies/1/purchases","host":"localhost","remoteAddress":"127.0.0.1","remotePort":57832},"msg":"incoming request"}
+{"level":30,"time":1793294246299,"pid":13440,"hostname":"SUPORTE","reqId":"req-3j","res":{"statusCode":200},"responseTime":21.43530011177063,"msg":"request completed"}
+{"level":30,"time":1793296584275,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793300184461,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793303784362,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793307384587,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793310984507,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793314584390,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793318184756,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793321784314,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793325384321,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793328984336,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793332584336,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793336184348,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793339784363,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793343384431,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793346984383,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793350584393,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793354184398,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793357784397,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793361384439,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793364984398,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793368584409,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793372184662,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793375784631,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793379384670,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793382984622,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793386584677,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793390184630,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793393784463,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793397384472,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793400984501,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793404584779,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793408184502,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793411784518,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793415384519,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793418984670,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793422584528,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793426184533,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793429784541,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793433384670,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793436984587,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793440584612,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793444184723,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793447785197,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793451007690,"pid":13440,"hostname":"SUPORTE","reqId":"req-3k","req":{"method":"POST","url":"/auth/login","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59901},"msg":"incoming request"}
+{"level":30,"time":1793451008064,"pid":13440,"hostname":"SUPORTE","reqId":"req-3k","res":{"statusCode":200},"responseTime":367.2517001628876,"msg":"request completed"}
+{"level":30,"time":1793451016747,"pid":13440,"hostname":"SUPORTE","reqId":"req-3l","req":{"method":"GET","url":"/companies/1/customers/05656795977","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59901},"msg":"incoming request"}
+{"level":30,"time":1793451016791,"pid":13440,"hostname":"SUPORTE","reqId":"req-3l","res":{"statusCode":200},"responseTime":43.61140012741089,"msg":"request completed"}
+{"level":30,"time":1793451030153,"pid":13440,"hostname":"SUPORTE","reqId":"req-3m","req":{"method":"POST","url":"/companies/1/purchases","host":"192.168.0.135","remoteAddress":"127.0.0.1","remotePort":59901},"msg":"incoming request"}
+{"level":30,"time":1793451030401,"pid":13440,"hostname":"SUPORTE","reqId":"req-3m","res":{"statusCode":201},"responseTime":247.17560005187988,"msg":"request completed"}
+{"level":30,"time":1793451384594,"pid":13440,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793454029647,"pid":11060,"hostname":"SUPORTE","msg":"Server listening at http://127.0.0.1:3333"}
+{"level":30,"time":1793454029915,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793457629747,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793461229722,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793464829733,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793468429739,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793472029724,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793475629722,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793479229726,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793482829767,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793486429741,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793490029748,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793493629761,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793497229780,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793500829782,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793504430095,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793508029796,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793511629801,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793515229805,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793518829811,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793522429834,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793526029845,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793529629836,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793533229844,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793536829871,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793540430420,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793544029893,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793547629884,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793551229885,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793554829933,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793558429938,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793562029930,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793565629921,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793569230043,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793572829931,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793576429939,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793580029947,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793583629954,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793587229964,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793590830000,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793594429977,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793598029974,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793601630032,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793605230004,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793608830087,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793612430045,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793616030298,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793619630074,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793623230316,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793626830938,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793630430173,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793634030264,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793637630089,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793641230117,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793644830592,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793648430106,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793652030112,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793655630281,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793700277155,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793703867496,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793707467484,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793711067869,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793714668214,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793718268130,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793721867517,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793725467501,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793729067692,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793732667612,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793736267575,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793739867483,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793743467489,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793747067502,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793750667508,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793754267569,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793757867592,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793761467716,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793765067571,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793768667524,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793772267536,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793775867603,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793779467614,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793783067649,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793786667693,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793787599187,"pid":11060,"hostname":"SUPORTE","reqId":"req-1","req":{"method":"POST","url":"/auth/login","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62907},"msg":"incoming request"}
+{"level":30,"time":1793787599732,"pid":11060,"hostname":"SUPORTE","reqId":"req-1","res":{"statusCode":200},"responseTime":544.3139999508858,"msg":"request completed"}
+{"level":30,"time":1793787600935,"pid":11060,"hostname":"SUPORTE","reqId":"req-2","req":{"method":"GET","url":"/companies/1/purchases","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62907},"msg":"incoming request"}
+{"level":30,"time":1793787600951,"pid":11060,"hostname":"SUPORTE","reqId":"req-2","res":{"statusCode":200},"responseTime":15.664399981498718,"msg":"request completed"}
+{"level":30,"time":1793787634698,"pid":11060,"hostname":"SUPORTE","reqId":"req-3","req":{"method":"GET","url":"/companies/1/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62907},"msg":"incoming request"}
+{"level":30,"time":1793787634701,"pid":11060,"hostname":"SUPORTE","reqId":"req-4","req":{"method":"GET","url":"/companies/1/reward-categories","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62910},"msg":"incoming request"}
+{"level":30,"time":1793787634734,"pid":11060,"hostname":"SUPORTE","reqId":"req-4","res":{"statusCode":200},"responseTime":32.29109996557236,"msg":"request completed"}
+{"level":30,"time":1793787634754,"pid":11060,"hostname":"SUPORTE","reqId":"req-3","res":{"statusCode":200},"responseTime":55.60519999265671,"msg":"request completed"}
+{"level":30,"time":1793787635618,"pid":11060,"hostname":"SUPORTE","reqId":"req-5","req":{"method":"GET","url":"/companies/1/customer-rewards/pending","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62907},"msg":"incoming request"}
+{"level":30,"time":1793787635631,"pid":11060,"hostname":"SUPORTE","reqId":"req-5","res":{"statusCode":200},"responseTime":12.881300032138824,"msg":"request completed"}
+{"level":30,"time":1793787638140,"pid":11060,"hostname":"SUPORTE","reqId":"req-6","req":{"method":"GET","url":"/companies/1/customers","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62907},"msg":"incoming request"}
+{"level":30,"time":1793787638159,"pid":11060,"hostname":"SUPORTE","reqId":"req-6","res":{"statusCode":200},"responseTime":18.450700044631958,"msg":"request completed"}
+{"level":30,"time":1793787641117,"pid":11060,"hostname":"SUPORTE","reqId":"req-7","req":{"method":"GET","url":"/companies/1/customers/03047244910","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62907},"msg":"incoming request"}
+{"level":30,"time":1793787641131,"pid":11060,"hostname":"SUPORTE","reqId":"req-7","res":{"statusCode":200},"responseTime":13.0799999833107,"msg":"request completed"}
+{"level":30,"time":1793787641136,"pid":11060,"hostname":"SUPORTE","reqId":"req-8","req":{"method":"GET","url":"/companies/1/customers/03047244910/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62907},"msg":"incoming request"}
+{"level":30,"time":1793787641138,"pid":11060,"hostname":"SUPORTE","reqId":"req-9","req":{"method":"GET","url":"/companies/1/customers/03047244910/cycles","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62910},"msg":"incoming request"}
+{"level":30,"time":1793787641140,"pid":11060,"hostname":"SUPORTE","reqId":"req-a","req":{"method":"GET","url":"/companies/1/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62913},"msg":"incoming request"}
+{"level":30,"time":1793787641164,"pid":11060,"hostname":"SUPORTE","reqId":"req-a","res":{"statusCode":200},"responseTime":24.749899983406067,"msg":"request completed"}
+{"level":30,"time":1793787641167,"pid":11060,"hostname":"SUPORTE","reqId":"req-9","res":{"statusCode":200},"responseTime":28.861500024795532,"msg":"request completed"}
+{"level":30,"time":1793787641168,"pid":11060,"hostname":"SUPORTE","reqId":"req-8","res":{"statusCode":200},"responseTime":32.03159999847412,"msg":"request completed"}
+{"level":30,"time":1793787664011,"pid":11060,"hostname":"SUPORTE","reqId":"req-b","req":{"method":"GET","url":"/companies/1/customers/09628477986","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62907},"msg":"incoming request"}
+{"level":30,"time":1793787664022,"pid":11060,"hostname":"SUPORTE","reqId":"req-b","res":{"statusCode":200},"responseTime":11.676400005817413,"msg":"request completed"}
+{"level":30,"time":1793787664027,"pid":11060,"hostname":"SUPORTE","reqId":"req-c","req":{"method":"GET","url":"/companies/1/customers/09628477986/cycles","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62907},"msg":"incoming request"}
+{"level":30,"time":1793787664029,"pid":11060,"hostname":"SUPORTE","reqId":"req-d","req":{"method":"GET","url":"/companies/1/customers/09628477986/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62910},"msg":"incoming request"}
+{"level":30,"time":1793787664030,"pid":11060,"hostname":"SUPORTE","reqId":"req-e","req":{"method":"GET","url":"/companies/1/rewards","host":"localhost","remoteAddress":"127.0.0.1","remotePort":62913},"msg":"incoming request"}
+{"level":30,"time":1793787664041,"pid":11060,"hostname":"SUPORTE","reqId":"req-e","res":{"statusCode":200},"responseTime":10.913199961185455,"msg":"request completed"}
+{"level":30,"time":1793787664042,"pid":11060,"hostname":"SUPORTE","reqId":"req-c","res":{"statusCode":200},"responseTime":14.909300029277802,"msg":"request completed"}
+{"level":30,"time":1793787664044,"pid":11060,"hostname":"SUPORTE","reqId":"req-d","res":{"statusCode":200},"responseTime":15.577800035476685,"msg":"request completed"}
+{"level":30,"time":1793790267590,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793793867693,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793797467729,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793801067661,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793804667619,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793808267736,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793811867917,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793815467950,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793819067956,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793822668241,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793826267753,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793829867687,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793833467685,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793837067700,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793840668261,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793844267718,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793847867747,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793851467798,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793855067754,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793858667761,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793862267846,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793865867807,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793869467793,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793873067836,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793876667775,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793880267810,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793883868155,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793887469173,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
+{"level":30,"time":1793891067804,"pid":11060,"hostname":"SUPORTE","msg":"Processamento de fidelidade concluído"}
