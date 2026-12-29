@@ -48,6 +48,13 @@ export const createPurchaseSchema =
       )
       .optional(),
 
+    responsibleEmployeeId: z
+      .number({ message: "Informe um funcionário responsável válido" })
+      .int({ message: "Informe um funcionário responsável válido" })
+      .min(1, { message: "Informe um funcionário responsável válido" })
+      .max(4294967295, { message: "Informe um funcionário responsável válido" })
+      .optional(),
+
     amount:
       z.coerce
         .number()

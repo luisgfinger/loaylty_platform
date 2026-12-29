@@ -156,6 +156,7 @@ model CompanyEmployee {
 
   registeredCustomers CompanyCustomer[] @relation("CustomerRegisteredBy")
   registeredPurchases Purchase[]        @relation("PurchaseRegisteredBy")
+  responsiblePurchases Purchase[]       @relation("PurchaseResponsible")
 
   reviewedRewards CustomerReward[] @relation("CustomerRewardReviewedBy")
 
@@ -221,6 +222,7 @@ model Purchase {
 
   CompanyCustomer_idCompanyCustomer      Int  @db.UnsignedInt
   RegisteredByEmployee_idCompanyEmployee Int? @db.UnsignedInt
+  ResponsibleEmployee_idCompanyEmployee  Int? @db.UnsignedInt
 
   fiscalDocumentNumber String? @db.VarChar(60)
 
@@ -233,9 +235,11 @@ model Purchase {
 
   customer             CompanyCustomer  @relation(fields: [CompanyCustomer_idCompanyCustomer], references: [idCompanyCustomer])
   registeredByEmployee CompanyEmployee? @relation("PurchaseRegisteredBy", fields: [RegisteredByEmployee_idCompanyEmployee], references: [idCompanyEmployee])
+  responsibleEmployee  CompanyEmployee? @relation("PurchaseResponsible", fields: [ResponsibleEmployee_idCompanyEmployee], references: [idCompanyEmployee])
 
   @@index([CompanyCustomer_idCompanyCustomer])
   @@index([RegisteredByEmployee_idCompanyEmployee])
+  @@index([ResponsibleEmployee_idCompanyEmployee])
   @@index([purchaseDate])
 }
 

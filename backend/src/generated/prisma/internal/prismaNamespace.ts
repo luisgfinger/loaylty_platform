@@ -1487,6 +1487,7 @@ export const PurchaseScalarFieldEnum = {
   idPurchase: 'idPurchase',
   CompanyCustomer_idCompanyCustomer: 'CompanyCustomer_idCompanyCustomer',
   RegisteredByEmployee_idCompanyEmployee: 'RegisteredByEmployee_idCompanyEmployee',
+  ResponsibleEmployee_idCompanyEmployee: 'ResponsibleEmployee_idCompanyEmployee',
   fiscalDocumentNumber: 'fiscalDocumentNumber',
   amount: 'amount',
   rewardFundContribution: 'rewardFundContribution',

@@ -178,6 +178,7 @@ export async function listEmployees(companyId) {
             .idCompanyEmployee,
         isActive: employee
             .isActive,
+        companyPersonIsActive: employee.companyPerson.isActive,
         admissionDate: employee
             .admissionDate,
         terminationDate: employee

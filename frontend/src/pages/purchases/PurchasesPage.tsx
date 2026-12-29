@@ -12,6 +12,8 @@ import {
   getCustomerRewards,
 } from '../../api/customer-rewards.api'
 
+import { getEmployees } from '../../api/employees.api'
+
 import {
   deletePurchase,
   getCustomerPurchases,
@@ -30,6 +32,8 @@ import {
 import type {
   Customer,
 } from '../../types/customer'
+
+import type { EmployeeListItem } from '../../types/employee'
 
 import type {
   CompanyPurchaseHistory,
@@ -306,6 +310,12 @@ function PurchaseRegistrationForm() {
 
   const [manualPurchaseDate, setManualPurchaseDate] = useState<string | null>(null)
   const [purchaseDateError, setPurchaseDateError] = useState('')
+  const [manualResponsibleEmployeeId, setManualResponsibleEmployeeId] = useState<number | null>(null)
+  const [responsibleEmployees, setResponsibleEmployees] = useState<EmployeeListItem[]>([])
+  const [isLoadingEmployees, setIsLoadingEmployees] = useState(false)
+  const [employeeListError, setEmployeeListError] = useState('')
+  const [employeeListAttempt, setEmployeeListAttempt] = useState(0)
+  const [responsibleEmployeeError, setResponsibleEmployeeError] = useState('')
 
 
   const [
@@ -394,6 +404,37 @@ function PurchaseRegistrationForm() {
   const role =
     session?.employee
       .role
+
+  const isAdmin = role === 'ADMIN'
+  const otherResponsibleEmployees = responsibleEmployees.filter(employee =>
+    employee.isActive && employee.companyPersonIsActive !== false && employee.idCompanyEmployee !== employeeId,
+  )
+  const selectedResponsibleId = manualResponsibleEmployeeId ?? employeeId
+  const selectedResponsibleIsAvailable = manualResponsibleEmployeeId === null ||
+    otherResponsibleEmployees.some(employee => employee.idCompanyEmployee === manualResponsibleEmployeeId)
+
+  useEffect(() => {
+    // O perfil CAIXA não pode listar ou selecionar outros funcionários.
+    if (!isAdmin || !companyId || !token || !employeeId) return
+
+    let active = true
+    setIsLoadingEmployees(true)
+    setEmployeeListError('')
+    getEmployees(companyId, token)
+      .then(({ employees }) => {
+        if (active) setResponsibleEmployees(employees)
+      })
+      .catch(() => {
+        if (active) {
+          setResponsibleEmployees([])
+          setEmployeeListError('Não foi possível carregar os outros funcionários. Você pode registrar em seu próprio nome.')
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoadingEmployees(false)
+      })
+    return () => { active = false }
+  }, [isAdmin, companyId, token, employeeId, employeeListAttempt])
 
 
   const storageKey =
@@ -698,6 +739,8 @@ function PurchaseRegistrationForm() {
     setError('')
     setManualPurchaseDate(null)
     setPurchaseDateError('')
+    setManualResponsibleEmployeeId(null)
+    setResponsibleEmployeeError('')
   }
 
 
@@ -792,6 +835,12 @@ function PurchaseRegistrationForm() {
     setFiscalDocumentError('')
     setAmountError('')
     setPurchaseDateError('')
+    setResponsibleEmployeeError('')
+
+    if (isAdmin && (!selectedResponsibleId || !selectedResponsibleIsAvailable || (isLoadingEmployees && manualResponsibleEmployeeId !== null))) {
+      setResponsibleEmployeeError('Selecione um funcionário responsável disponível.')
+      return
+    }
 
     const today = localDateKey(new Date())
     const purchaseDate = manualPurchaseDate ?? today
@@ -871,6 +920,9 @@ function PurchaseRegistrationForm() {
               purchaseAmount,
 
             purchaseDate,
+            ...(isAdmin && manualResponsibleEmployeeId !== null
+              ? { responsibleEmployeeId: manualResponsibleEmployeeId }
+              : {}),
           },
           token,
         )
@@ -926,6 +978,7 @@ function PurchaseRegistrationForm() {
       setAmount('')
       setFiscalDocumentNumber('')
       setManualPurchaseDate(null)
+      setManualResponsibleEmployeeId(null)
 
     } catch (
       requestError
@@ -1095,6 +1148,44 @@ function PurchaseRegistrationForm() {
             }
             noValidate
           >
+            {isAdmin && (
+              <div className="form-field">
+                <label htmlFor="purchase-responsible-employee">Funcionário responsável pela venda</label>
+                <select
+                  id="purchase-responsible-employee"
+                  value={selectedResponsibleId ?? ''}
+                  onChange={event => {
+                    const id = Number(event.target.value)
+                    setManualResponsibleEmployeeId(id === employeeId ? null : id)
+                    setResponsibleEmployeeError('')
+                  }}
+                  disabled={isSubmitting || isCancelling || isLoadingEmployees}
+                  required
+                  aria-invalid={Boolean(responsibleEmployeeError)}
+                  aria-describedby={responsibleEmployeeError ? 'purchase-responsible-error' : undefined}
+                >
+                  <option value={employeeId ?? ''}>{session?.user.name ?? 'Usuário atual'} (você)</option>
+                  {otherResponsibleEmployees.map(employee => (
+                    <option key={employee.idCompanyEmployee} value={employee.idCompanyEmployee}>
+                      {employee.person.name}
+                    </option>
+                  ))}
+                  {!selectedResponsibleIsAvailable && manualResponsibleEmployeeId !== null && (
+                    <option value={manualResponsibleEmployeeId} disabled>Funcionário indisponível — selecione outro</option>
+                  )}
+                </select>
+                {isLoadingEmployees && <small role="status">Carregando funcionários…</small>}
+                {employeeListError && (
+                  <>
+                    <p className="form-field-error" role="alert">{employeeListError}</p>
+                    <button type="button" className="secondary-button" onClick={() => setEmployeeListAttempt(attempt => attempt + 1)} disabled={isSubmitting || isCancelling || isLoadingEmployees}>
+                      Tentar novamente
+                    </button>
+                  </>
+                )}
+                {responsibleEmployeeError && <p className="form-field-error" id="purchase-responsible-error">{responsibleEmployeeError}</p>}
+              </div>
+            )}
             <div className="form-field">
               <label htmlFor="purchase-date">Data da venda</label>
               <input
@@ -2480,6 +2571,10 @@ function PurchaseHistory({
                     </th>
 
                     <th scope="col">
+                      Responsável pela venda
+                    </th>
+
+                    <th scope="col">
                       Registrada por
                     </th>
 
@@ -2527,6 +2622,10 @@ function PurchaseHistory({
                               purchase
                                 .amount,
                             )}
+                          </td>
+
+                          <td>
+                            {formatResponsibleEmployee(purchase)}
                           </td>
 
                           <td>
@@ -2650,6 +2749,10 @@ function PurchaseHistory({
                   </th>
 
                   <th scope="col">
+                    Responsável pela venda
+                  </th>
+
+                  <th scope="col">
                     Registrada por
                   </th>
 
@@ -2696,6 +2799,10 @@ function PurchaseHistory({
                             purchase
                               .amount,
                           )}
+                        </td>
+
+                        <td>
+                          {formatResponsibleEmployee(purchase)}
                         </td>
 
                         <td>
@@ -2981,6 +3088,12 @@ function formatPurchaseDate(purchase: Pick<Purchase, 'purchaseDate' | 'registere
     return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(saleDate)
   }
   return formatDateTime(purchase.purchaseDate)
+}
+
+function formatResponsibleEmployee(purchase: Pick<Purchase, 'registeredBy' | 'responsibleEmployee'>) {
+  // A API anterior só tinha o operador; null na API nova significa responsável desconhecido.
+  const employee = purchase.responsibleEmployee === undefined ? purchase.registeredBy : purchase.responsibleEmployee
+  return employee?.name ?? 'Não informado'
 }
 
 

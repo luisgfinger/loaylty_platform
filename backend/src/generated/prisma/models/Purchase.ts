@@ -30,6 +30,7 @@ export type PurchaseAvgAggregateOutputType = {
   idPurchase: number | null
   CompanyCustomer_idCompanyCustomer: number | null
   RegisteredByEmployee_idCompanyEmployee: number | null
+  ResponsibleEmployee_idCompanyEmployee: number | null
   amount: runtime.Decimal | null
   rewardFundContribution: runtime.Decimal | null
 }
@@ -38,6 +39,7 @@ export type PurchaseSumAggregateOutputType = {
   idPurchase: bigint | null
   CompanyCustomer_idCompanyCustomer: number | null
   RegisteredByEmployee_idCompanyEmployee: number | null
+  ResponsibleEmployee_idCompanyEmployee: number | null
   amount: runtime.Decimal | null
   rewardFundContribution: runtime.Decimal | null
 }
@@ -46,6 +48,7 @@ export type PurchaseMinAggregateOutputType = {
   idPurchase: bigint | null
   CompanyCustomer_idCompanyCustomer: number | null
   RegisteredByEmployee_idCompanyEmployee: number | null
+  ResponsibleEmployee_idCompanyEmployee: number | null
   fiscalDocumentNumber: string | null
   amount: runtime.Decimal | null
   rewardFundContribution: runtime.Decimal | null
@@ -57,6 +60,7 @@ export type PurchaseMaxAggregateOutputType = {
   idPurchase: bigint | null
   CompanyCustomer_idCompanyCustomer: number | null
   RegisteredByEmployee_idCompanyEmployee: number | null
+  ResponsibleEmployee_idCompanyEmployee: number | null
   fiscalDocumentNumber: string | null
   amount: runtime.Decimal | null
   rewardFundContribution: runtime.Decimal | null
@@ -68,6 +72,7 @@ export type PurchaseCountAggregateOutputType = {
   idPurchase: number
   CompanyCustomer_idCompanyCustomer: number
   RegisteredByEmployee_idCompanyEmployee: number
+  ResponsibleEmployee_idCompanyEmployee: number
   fiscalDocumentNumber: number
   amount: number
   rewardFundContribution: number
@@ -81,6 +86,7 @@ export type PurchaseAvgAggregateInputType = {
   idPurchase?: true
   CompanyCustomer_idCompanyCustomer?: true
   RegisteredByEmployee_idCompanyEmployee?: true
+  ResponsibleEmployee_idCompanyEmployee?: true
   amount?: true
   rewardFundContribution?: true
 }
@@ -89,6 +95,7 @@ export type PurchaseSumAggregateInputType = {
   idPurchase?: true
   CompanyCustomer_idCompanyCustomer?: true
   RegisteredByEmployee_idCompanyEmployee?: true
+  ResponsibleEmployee_idCompanyEmployee?: true
   amount?: true
   rewardFundContribution?: true
 }
@@ -97,6 +104,7 @@ export type PurchaseMinAggregateInputType = {
   idPurchase?: true
   CompanyCustomer_idCompanyCustomer?: true
   RegisteredByEmployee_idCompanyEmployee?: true
+  ResponsibleEmployee_idCompanyEmployee?: true
   fiscalDocumentNumber?: true
   amount?: true
   rewardFundContribution?: true
@@ -108,6 +116,7 @@ export type PurchaseMaxAggregateInputType = {
   idPurchase?: true
   CompanyCustomer_idCompanyCustomer?: true
   RegisteredByEmployee_idCompanyEmployee?: true
+  ResponsibleEmployee_idCompanyEmployee?: true
   fiscalDocumentNumber?: true
   amount?: true
   rewardFundContribution?: true
@@ -119,6 +128,7 @@ export type PurchaseCountAggregateInputType = {
   idPurchase?: true
   CompanyCustomer_idCompanyCustomer?: true
   RegisteredByEmployee_idCompanyEmployee?: true
+  ResponsibleEmployee_idCompanyEmployee?: true
   fiscalDocumentNumber?: true
   amount?: true
   rewardFundContribution?: true
@@ -217,6 +227,7 @@ export type PurchaseGroupByOutputType = {
   idPurchase: bigint
   CompanyCustomer_idCompanyCustomer: number
   RegisteredByEmployee_idCompanyEmployee: number | null
+  ResponsibleEmployee_idCompanyEmployee: number | null
   fiscalDocumentNumber: string | null
   amount: runtime.Decimal
   rewardFundContribution: runtime.Decimal
@@ -251,6 +262,7 @@ export type PurchaseWhereInput = {
   idPurchase?: Prisma.BigIntFilter<"Purchase"> | bigint | number
   CompanyCustomer_idCompanyCustomer?: Prisma.IntFilter<"Purchase"> | number
   RegisteredByEmployee_idCompanyEmployee?: Prisma.IntNullableFilter<"Purchase"> | number | null
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.IntNullableFilter<"Purchase"> | number | null
   fiscalDocumentNumber?: Prisma.StringNullableFilter<"Purchase"> | string | null
   amount?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -258,12 +270,14 @@ export type PurchaseWhereInput = {
   registeredAt?: Prisma.DateTimeFilter<"Purchase"> | Date | string
   customer?: Prisma.XOR<Prisma.CompanyCustomerScalarRelationFilter, Prisma.CompanyCustomerWhereInput>
   registeredByEmployee?: Prisma.XOR<Prisma.CompanyEmployeeNullableScalarRelationFilter, Prisma.CompanyEmployeeWhereInput> | null
+  responsibleEmployee?: Prisma.XOR<Prisma.CompanyEmployeeNullableScalarRelationFilter, Prisma.CompanyEmployeeWhereInput> | null
 }
 
 export type PurchaseOrderByWithRelationInput = {
   idPurchase?: Prisma.SortOrder
   CompanyCustomer_idCompanyCustomer?: Prisma.SortOrder
   RegisteredByEmployee_idCompanyEmployee?: Prisma.SortOrderInput | Prisma.SortOrder
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.SortOrderInput | Prisma.SortOrder
   fiscalDocumentNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
@@ -271,6 +285,7 @@ export type PurchaseOrderByWithRelationInput = {
   registeredAt?: Prisma.SortOrder
   customer?: Prisma.CompanyCustomerOrderByWithRelationInput
   registeredByEmployee?: Prisma.CompanyEmployeeOrderByWithRelationInput
+  responsibleEmployee?: Prisma.CompanyEmployeeOrderByWithRelationInput
   _relevance?: Prisma.PurchaseOrderByRelevanceInput
 }
 
@@ -281,6 +296,7 @@ export type PurchaseWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.PurchaseWhereInput | Prisma.PurchaseWhereInput[]
   CompanyCustomer_idCompanyCustomer?: Prisma.IntFilter<"Purchase"> | number
   RegisteredByEmployee_idCompanyEmployee?: Prisma.IntNullableFilter<"Purchase"> | number | null
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.IntNullableFilter<"Purchase"> | number | null
   fiscalDocumentNumber?: Prisma.StringNullableFilter<"Purchase"> | string | null
   amount?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -288,12 +304,14 @@ export type PurchaseWhereUniqueInput = Prisma.AtLeast<{
   registeredAt?: Prisma.DateTimeFilter<"Purchase"> | Date | string
   customer?: Prisma.XOR<Prisma.CompanyCustomerScalarRelationFilter, Prisma.CompanyCustomerWhereInput>
   registeredByEmployee?: Prisma.XOR<Prisma.CompanyEmployeeNullableScalarRelationFilter, Prisma.CompanyEmployeeWhereInput> | null
+  responsibleEmployee?: Prisma.XOR<Prisma.CompanyEmployeeNullableScalarRelationFilter, Prisma.CompanyEmployeeWhereInput> | null
 }, "idPurchase">
 
 export type PurchaseOrderByWithAggregationInput = {
   idPurchase?: Prisma.SortOrder
   CompanyCustomer_idCompanyCustomer?: Prisma.SortOrder
   RegisteredByEmployee_idCompanyEmployee?: Prisma.SortOrderInput | Prisma.SortOrder
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.SortOrderInput | Prisma.SortOrder
   fiscalDocumentNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
@@ -313,6 +331,7 @@ export type PurchaseScalarWhereWithAggregatesInput = {
   idPurchase?: Prisma.BigIntWithAggregatesFilter<"Purchase"> | bigint | number
   CompanyCustomer_idCompanyCustomer?: Prisma.IntWithAggregatesFilter<"Purchase"> | number
   RegisteredByEmployee_idCompanyEmployee?: Prisma.IntNullableWithAggregatesFilter<"Purchase"> | number | null
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.IntNullableWithAggregatesFilter<"Purchase"> | number | null
   fiscalDocumentNumber?: Prisma.StringNullableWithAggregatesFilter<"Purchase"> | string | null
   amount?: Prisma.DecimalWithAggregatesFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalWithAggregatesFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -329,12 +348,14 @@ export type PurchaseCreateInput = {
   registeredAt?: Date | string
   customer: Prisma.CompanyCustomerCreateNestedOneWithoutPurchasesInput
   registeredByEmployee?: Prisma.CompanyEmployeeCreateNestedOneWithoutRegisteredPurchasesInput
+  responsibleEmployee?: Prisma.CompanyEmployeeCreateNestedOneWithoutResponsiblePurchasesInput
 }
 
 export type PurchaseUncheckedCreateInput = {
   idPurchase?: bigint | number
   CompanyCustomer_idCompanyCustomer: number
   RegisteredByEmployee_idCompanyEmployee?: number | null
+  ResponsibleEmployee_idCompanyEmployee?: number | null
   fiscalDocumentNumber?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -351,12 +372,14 @@ export type PurchaseUpdateInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CompanyCustomerUpdateOneRequiredWithoutPurchasesNestedInput
   registeredByEmployee?: Prisma.CompanyEmployeeUpdateOneWithoutRegisteredPurchasesNestedInput
+  responsibleEmployee?: Prisma.CompanyEmployeeUpdateOneWithoutResponsiblePurchasesNestedInput
 }
 
 export type PurchaseUncheckedUpdateInput = {
   idPurchase?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   CompanyCustomer_idCompanyCustomer?: Prisma.IntFieldUpdateOperationsInput | number
   RegisteredByEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fiscalDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -368,6 +391,7 @@ export type PurchaseCreateManyInput = {
   idPurchase?: bigint | number
   CompanyCustomer_idCompanyCustomer: number
   RegisteredByEmployee_idCompanyEmployee?: number | null
+  ResponsibleEmployee_idCompanyEmployee?: number | null
   fiscalDocumentNumber?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -388,6 +412,7 @@ export type PurchaseUncheckedUpdateManyInput = {
   idPurchase?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   CompanyCustomer_idCompanyCustomer?: Prisma.IntFieldUpdateOperationsInput | number
   RegisteredByEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fiscalDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -415,6 +440,7 @@ export type PurchaseCountOrderByAggregateInput = {
   idPurchase?: Prisma.SortOrder
   CompanyCustomer_idCompanyCustomer?: Prisma.SortOrder
   RegisteredByEmployee_idCompanyEmployee?: Prisma.SortOrder
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.SortOrder
   fiscalDocumentNumber?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
@@ -426,6 +452,7 @@ export type PurchaseAvgOrderByAggregateInput = {
   idPurchase?: Prisma.SortOrder
   CompanyCustomer_idCompanyCustomer?: Prisma.SortOrder
   RegisteredByEmployee_idCompanyEmployee?: Prisma.SortOrder
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
 }
@@ -434,6 +461,7 @@ export type PurchaseMaxOrderByAggregateInput = {
   idPurchase?: Prisma.SortOrder
   CompanyCustomer_idCompanyCustomer?: Prisma.SortOrder
   RegisteredByEmployee_idCompanyEmployee?: Prisma.SortOrder
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.SortOrder
   fiscalDocumentNumber?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
@@ -445,6 +473,7 @@ export type PurchaseMinOrderByAggregateInput = {
   idPurchase?: Prisma.SortOrder
   CompanyCustomer_idCompanyCustomer?: Prisma.SortOrder
   RegisteredByEmployee_idCompanyEmployee?: Prisma.SortOrder
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.SortOrder
   fiscalDocumentNumber?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
@@ -456,6 +485,7 @@ export type PurchaseSumOrderByAggregateInput = {
   idPurchase?: Prisma.SortOrder
   CompanyCustomer_idCompanyCustomer?: Prisma.SortOrder
   RegisteredByEmployee_idCompanyEmployee?: Prisma.SortOrder
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
 }
@@ -467,10 +497,24 @@ export type PurchaseCreateNestedManyWithoutRegisteredByEmployeeInput = {
   connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
 }
 
+export type PurchaseCreateNestedManyWithoutResponsibleEmployeeInput = {
+  create?: Prisma.XOR<Prisma.PurchaseCreateWithoutResponsibleEmployeeInput, Prisma.PurchaseUncheckedCreateWithoutResponsibleEmployeeInput> | Prisma.PurchaseCreateWithoutResponsibleEmployeeInput[] | Prisma.PurchaseUncheckedCreateWithoutResponsibleEmployeeInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutResponsibleEmployeeInput | Prisma.PurchaseCreateOrConnectWithoutResponsibleEmployeeInput[]
+  createMany?: Prisma.PurchaseCreateManyResponsibleEmployeeInputEnvelope
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+}
+
 export type PurchaseUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput = {
   create?: Prisma.XOR<Prisma.PurchaseCreateWithoutRegisteredByEmployeeInput, Prisma.PurchaseUncheckedCreateWithoutRegisteredByEmployeeInput> | Prisma.PurchaseCreateWithoutRegisteredByEmployeeInput[] | Prisma.PurchaseUncheckedCreateWithoutRegisteredByEmployeeInput[]
   connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutRegisteredByEmployeeInput | Prisma.PurchaseCreateOrConnectWithoutRegisteredByEmployeeInput[]
   createMany?: Prisma.PurchaseCreateManyRegisteredByEmployeeInputEnvelope
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+}
+
+export type PurchaseUncheckedCreateNestedManyWithoutResponsibleEmployeeInput = {
+  create?: Prisma.XOR<Prisma.PurchaseCreateWithoutResponsibleEmployeeInput, Prisma.PurchaseUncheckedCreateWithoutResponsibleEmployeeInput> | Prisma.PurchaseCreateWithoutResponsibleEmployeeInput[] | Prisma.PurchaseUncheckedCreateWithoutResponsibleEmployeeInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutResponsibleEmployeeInput | Prisma.PurchaseCreateOrConnectWithoutResponsibleEmployeeInput[]
+  createMany?: Prisma.PurchaseCreateManyResponsibleEmployeeInputEnvelope
   connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
 }
 
@@ -488,6 +532,20 @@ export type PurchaseUpdateManyWithoutRegisteredByEmployeeNestedInput = {
   deleteMany?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
 }
 
+export type PurchaseUpdateManyWithoutResponsibleEmployeeNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseCreateWithoutResponsibleEmployeeInput, Prisma.PurchaseUncheckedCreateWithoutResponsibleEmployeeInput> | Prisma.PurchaseCreateWithoutResponsibleEmployeeInput[] | Prisma.PurchaseUncheckedCreateWithoutResponsibleEmployeeInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutResponsibleEmployeeInput | Prisma.PurchaseCreateOrConnectWithoutResponsibleEmployeeInput[]
+  upsert?: Prisma.PurchaseUpsertWithWhereUniqueWithoutResponsibleEmployeeInput | Prisma.PurchaseUpsertWithWhereUniqueWithoutResponsibleEmployeeInput[]
+  createMany?: Prisma.PurchaseCreateManyResponsibleEmployeeInputEnvelope
+  set?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  disconnect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  delete?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  update?: Prisma.PurchaseUpdateWithWhereUniqueWithoutResponsibleEmployeeInput | Prisma.PurchaseUpdateWithWhereUniqueWithoutResponsibleEmployeeInput[]
+  updateMany?: Prisma.PurchaseUpdateManyWithWhereWithoutResponsibleEmployeeInput | Prisma.PurchaseUpdateManyWithWhereWithoutResponsibleEmployeeInput[]
+  deleteMany?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
+}
+
 export type PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput = {
   create?: Prisma.XOR<Prisma.PurchaseCreateWithoutRegisteredByEmployeeInput, Prisma.PurchaseUncheckedCreateWithoutRegisteredByEmployeeInput> | Prisma.PurchaseCreateWithoutRegisteredByEmployeeInput[] | Prisma.PurchaseUncheckedCreateWithoutRegisteredByEmployeeInput[]
   connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutRegisteredByEmployeeInput | Prisma.PurchaseCreateOrConnectWithoutRegisteredByEmployeeInput[]
@@ -499,6 +557,20 @@ export type PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput = 
   connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
   update?: Prisma.PurchaseUpdateWithWhereUniqueWithoutRegisteredByEmployeeInput | Prisma.PurchaseUpdateWithWhereUniqueWithoutRegisteredByEmployeeInput[]
   updateMany?: Prisma.PurchaseUpdateManyWithWhereWithoutRegisteredByEmployeeInput | Prisma.PurchaseUpdateManyWithWhereWithoutRegisteredByEmployeeInput[]
+  deleteMany?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
+}
+
+export type PurchaseUncheckedUpdateManyWithoutResponsibleEmployeeNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseCreateWithoutResponsibleEmployeeInput, Prisma.PurchaseUncheckedCreateWithoutResponsibleEmployeeInput> | Prisma.PurchaseCreateWithoutResponsibleEmployeeInput[] | Prisma.PurchaseUncheckedCreateWithoutResponsibleEmployeeInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutResponsibleEmployeeInput | Prisma.PurchaseCreateOrConnectWithoutResponsibleEmployeeInput[]
+  upsert?: Prisma.PurchaseUpsertWithWhereUniqueWithoutResponsibleEmployeeInput | Prisma.PurchaseUpsertWithWhereUniqueWithoutResponsibleEmployeeInput[]
+  createMany?: Prisma.PurchaseCreateManyResponsibleEmployeeInputEnvelope
+  set?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  disconnect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  delete?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  update?: Prisma.PurchaseUpdateWithWhereUniqueWithoutResponsibleEmployeeInput | Prisma.PurchaseUpdateWithWhereUniqueWithoutResponsibleEmployeeInput[]
+  updateMany?: Prisma.PurchaseUpdateManyWithWhereWithoutResponsibleEmployeeInput | Prisma.PurchaseUpdateManyWithWhereWithoutResponsibleEmployeeInput[]
   deleteMany?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
 }
 
@@ -560,11 +632,13 @@ export type PurchaseCreateWithoutRegisteredByEmployeeInput = {
   purchaseDate?: Date | string
   registeredAt?: Date | string
   customer: Prisma.CompanyCustomerCreateNestedOneWithoutPurchasesInput
+  responsibleEmployee?: Prisma.CompanyEmployeeCreateNestedOneWithoutResponsiblePurchasesInput
 }
 
 export type PurchaseUncheckedCreateWithoutRegisteredByEmployeeInput = {
   idPurchase?: bigint | number
   CompanyCustomer_idCompanyCustomer: number
+  ResponsibleEmployee_idCompanyEmployee?: number | null
   fiscalDocumentNumber?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -579,6 +653,38 @@ export type PurchaseCreateOrConnectWithoutRegisteredByEmployeeInput = {
 
 export type PurchaseCreateManyRegisteredByEmployeeInputEnvelope = {
   data: Prisma.PurchaseCreateManyRegisteredByEmployeeInput | Prisma.PurchaseCreateManyRegisteredByEmployeeInput[]
+  skipDuplicates?: boolean
+}
+
+export type PurchaseCreateWithoutResponsibleEmployeeInput = {
+  idPurchase?: bigint | number
+  fiscalDocumentNumber?: string | null
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  purchaseDate?: Date | string
+  registeredAt?: Date | string
+  customer: Prisma.CompanyCustomerCreateNestedOneWithoutPurchasesInput
+  registeredByEmployee?: Prisma.CompanyEmployeeCreateNestedOneWithoutRegisteredPurchasesInput
+}
+
+export type PurchaseUncheckedCreateWithoutResponsibleEmployeeInput = {
+  idPurchase?: bigint | number
+  CompanyCustomer_idCompanyCustomer: number
+  RegisteredByEmployee_idCompanyEmployee?: number | null
+  fiscalDocumentNumber?: string | null
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  purchaseDate?: Date | string
+  registeredAt?: Date | string
+}
+
+export type PurchaseCreateOrConnectWithoutResponsibleEmployeeInput = {
+  where: Prisma.PurchaseWhereUniqueInput
+  create: Prisma.XOR<Prisma.PurchaseCreateWithoutResponsibleEmployeeInput, Prisma.PurchaseUncheckedCreateWithoutResponsibleEmployeeInput>
+}
+
+export type PurchaseCreateManyResponsibleEmployeeInputEnvelope = {
+  data: Prisma.PurchaseCreateManyResponsibleEmployeeInput | Prisma.PurchaseCreateManyResponsibleEmployeeInput[]
   skipDuplicates?: boolean
 }
 
@@ -605,11 +711,28 @@ export type PurchaseScalarWhereInput = {
   idPurchase?: Prisma.BigIntFilter<"Purchase"> | bigint | number
   CompanyCustomer_idCompanyCustomer?: Prisma.IntFilter<"Purchase"> | number
   RegisteredByEmployee_idCompanyEmployee?: Prisma.IntNullableFilter<"Purchase"> | number | null
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.IntNullableFilter<"Purchase"> | number | null
   fiscalDocumentNumber?: Prisma.StringNullableFilter<"Purchase"> | string | null
   amount?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFilter<"Purchase"> | Date | string
   registeredAt?: Prisma.DateTimeFilter<"Purchase"> | Date | string
+}
+
+export type PurchaseUpsertWithWhereUniqueWithoutResponsibleEmployeeInput = {
+  where: Prisma.PurchaseWhereUniqueInput
+  update: Prisma.XOR<Prisma.PurchaseUpdateWithoutResponsibleEmployeeInput, Prisma.PurchaseUncheckedUpdateWithoutResponsibleEmployeeInput>
+  create: Prisma.XOR<Prisma.PurchaseCreateWithoutResponsibleEmployeeInput, Prisma.PurchaseUncheckedCreateWithoutResponsibleEmployeeInput>
+}
+
+export type PurchaseUpdateWithWhereUniqueWithoutResponsibleEmployeeInput = {
+  where: Prisma.PurchaseWhereUniqueInput
+  data: Prisma.XOR<Prisma.PurchaseUpdateWithoutResponsibleEmployeeInput, Prisma.PurchaseUncheckedUpdateWithoutResponsibleEmployeeInput>
+}
+
+export type PurchaseUpdateManyWithWhereWithoutResponsibleEmployeeInput = {
+  where: Prisma.PurchaseScalarWhereInput
+  data: Prisma.XOR<Prisma.PurchaseUpdateManyMutationInput, Prisma.PurchaseUncheckedUpdateManyWithoutResponsibleEmployeeInput>
 }
 
 export type PurchaseCreateWithoutCustomerInput = {
@@ -620,11 +743,13 @@ export type PurchaseCreateWithoutCustomerInput = {
   purchaseDate?: Date | string
   registeredAt?: Date | string
   registeredByEmployee?: Prisma.CompanyEmployeeCreateNestedOneWithoutRegisteredPurchasesInput
+  responsibleEmployee?: Prisma.CompanyEmployeeCreateNestedOneWithoutResponsiblePurchasesInput
 }
 
 export type PurchaseUncheckedCreateWithoutCustomerInput = {
   idPurchase?: bigint | number
   RegisteredByEmployee_idCompanyEmployee?: number | null
+  ResponsibleEmployee_idCompanyEmployee?: number | null
   fiscalDocumentNumber?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -661,6 +786,18 @@ export type PurchaseUpdateManyWithWhereWithoutCustomerInput = {
 export type PurchaseCreateManyRegisteredByEmployeeInput = {
   idPurchase?: bigint | number
   CompanyCustomer_idCompanyCustomer: number
+  ResponsibleEmployee_idCompanyEmployee?: number | null
+  fiscalDocumentNumber?: string | null
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  purchaseDate?: Date | string
+  registeredAt?: Date | string
+}
+
+export type PurchaseCreateManyResponsibleEmployeeInput = {
+  idPurchase?: bigint | number
+  CompanyCustomer_idCompanyCustomer: number
+  RegisteredByEmployee_idCompanyEmployee?: number | null
   fiscalDocumentNumber?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -676,11 +813,13 @@ export type PurchaseUpdateWithoutRegisteredByEmployeeInput = {
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CompanyCustomerUpdateOneRequiredWithoutPurchasesNestedInput
+  responsibleEmployee?: Prisma.CompanyEmployeeUpdateOneWithoutResponsiblePurchasesNestedInput
 }
 
 export type PurchaseUncheckedUpdateWithoutRegisteredByEmployeeInput = {
   idPurchase?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   CompanyCustomer_idCompanyCustomer?: Prisma.IntFieldUpdateOperationsInput | number
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fiscalDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -691,6 +830,40 @@ export type PurchaseUncheckedUpdateWithoutRegisteredByEmployeeInput = {
 export type PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeInput = {
   idPurchase?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   CompanyCustomer_idCompanyCustomer?: Prisma.IntFieldUpdateOperationsInput | number
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fiscalDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PurchaseUpdateWithoutResponsibleEmployeeInput = {
+  idPurchase?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  fiscalDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customer?: Prisma.CompanyCustomerUpdateOneRequiredWithoutPurchasesNestedInput
+  registeredByEmployee?: Prisma.CompanyEmployeeUpdateOneWithoutRegisteredPurchasesNestedInput
+}
+
+export type PurchaseUncheckedUpdateWithoutResponsibleEmployeeInput = {
+  idPurchase?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  CompanyCustomer_idCompanyCustomer?: Prisma.IntFieldUpdateOperationsInput | number
+  RegisteredByEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fiscalDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PurchaseUncheckedUpdateManyWithoutResponsibleEmployeeInput = {
+  idPurchase?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  CompanyCustomer_idCompanyCustomer?: Prisma.IntFieldUpdateOperationsInput | number
+  RegisteredByEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fiscalDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -701,6 +874,7 @@ export type PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeInput = {
 export type PurchaseCreateManyCustomerInput = {
   idPurchase?: bigint | number
   RegisteredByEmployee_idCompanyEmployee?: number | null
+  ResponsibleEmployee_idCompanyEmployee?: number | null
   fiscalDocumentNumber?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -716,11 +890,13 @@ export type PurchaseUpdateWithoutCustomerInput = {
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredByEmployee?: Prisma.CompanyEmployeeUpdateOneWithoutRegisteredPurchasesNestedInput
+  responsibleEmployee?: Prisma.CompanyEmployeeUpdateOneWithoutResponsiblePurchasesNestedInput
 }
 
 export type PurchaseUncheckedUpdateWithoutCustomerInput = {
   idPurchase?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   RegisteredByEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fiscalDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -731,6 +907,7 @@ export type PurchaseUncheckedUpdateWithoutCustomerInput = {
 export type PurchaseUncheckedUpdateManyWithoutCustomerInput = {
   idPurchase?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   RegisteredByEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ResponsibleEmployee_idCompanyEmployee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fiscalDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -744,6 +921,7 @@ export type PurchaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   idPurchase?: boolean
   CompanyCustomer_idCompanyCustomer?: boolean
   RegisteredByEmployee_idCompanyEmployee?: boolean
+  ResponsibleEmployee_idCompanyEmployee?: boolean
   fiscalDocumentNumber?: boolean
   amount?: boolean
   rewardFundContribution?: boolean
@@ -751,6 +929,7 @@ export type PurchaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   registeredAt?: boolean
   customer?: boolean | Prisma.CompanyCustomerDefaultArgs<ExtArgs>
   registeredByEmployee?: boolean | Prisma.Purchase$registeredByEmployeeArgs<ExtArgs>
+  responsibleEmployee?: boolean | Prisma.Purchase$responsibleEmployeeArgs<ExtArgs>
 }, ExtArgs["result"]["purchase"]>
 
 
@@ -759,6 +938,7 @@ export type PurchaseSelectScalar = {
   idPurchase?: boolean
   CompanyCustomer_idCompanyCustomer?: boolean
   RegisteredByEmployee_idCompanyEmployee?: boolean
+  ResponsibleEmployee_idCompanyEmployee?: boolean
   fiscalDocumentNumber?: boolean
   amount?: boolean
   rewardFundContribution?: boolean
@@ -766,10 +946,11 @@ export type PurchaseSelectScalar = {
   registeredAt?: boolean
 }
 
-export type PurchaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idPurchase" | "CompanyCustomer_idCompanyCustomer" | "RegisteredByEmployee_idCompanyEmployee" | "fiscalDocumentNumber" | "amount" | "rewardFundContribution" | "purchaseDate" | "registeredAt", ExtArgs["result"]["purchase"]>
+export type PurchaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idPurchase" | "CompanyCustomer_idCompanyCustomer" | "RegisteredByEmployee_idCompanyEmployee" | "ResponsibleEmployee_idCompanyEmployee" | "fiscalDocumentNumber" | "amount" | "rewardFundContribution" | "purchaseDate" | "registeredAt", ExtArgs["result"]["purchase"]>
 export type PurchaseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.CompanyCustomerDefaultArgs<ExtArgs>
   registeredByEmployee?: boolean | Prisma.Purchase$registeredByEmployeeArgs<ExtArgs>
+  responsibleEmployee?: boolean | Prisma.Purchase$responsibleEmployeeArgs<ExtArgs>
 }
 
 export type $PurchasePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -777,11 +958,13 @@ export type $PurchasePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     customer: Prisma.$CompanyCustomerPayload<ExtArgs>
     registeredByEmployee: Prisma.$CompanyEmployeePayload<ExtArgs> | null
+    responsibleEmployee: Prisma.$CompanyEmployeePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     idPurchase: bigint
     CompanyCustomer_idCompanyCustomer: number
     RegisteredByEmployee_idCompanyEmployee: number | null
+    ResponsibleEmployee_idCompanyEmployee: number | null
     fiscalDocumentNumber: string | null
     amount: runtime.Decimal
     rewardFundContribution: runtime.Decimal
@@ -1129,6 +1312,7 @@ export interface Prisma__PurchaseClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   customer<T extends Prisma.CompanyCustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CompanyCustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CompanyCustomerClient<runtime.Types.Result.GetResult<Prisma.$CompanyCustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   registeredByEmployee<T extends Prisma.Purchase$registeredByEmployeeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Purchase$registeredByEmployeeArgs<ExtArgs>>): Prisma.Prisma__CompanyEmployeeClient<runtime.Types.Result.GetResult<Prisma.$CompanyEmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  responsibleEmployee<T extends Prisma.Purchase$responsibleEmployeeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Purchase$responsibleEmployeeArgs<ExtArgs>>): Prisma.Prisma__CompanyEmployeeClient<runtime.Types.Result.GetResult<Prisma.$CompanyEmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1161,6 +1345,7 @@ export interface PurchaseFieldRefs {
   readonly idPurchase: Prisma.FieldRef<"Purchase", 'BigInt'>
   readonly CompanyCustomer_idCompanyCustomer: Prisma.FieldRef<"Purchase", 'Int'>
   readonly RegisteredByEmployee_idCompanyEmployee: Prisma.FieldRef<"Purchase", 'Int'>
+  readonly ResponsibleEmployee_idCompanyEmployee: Prisma.FieldRef<"Purchase", 'Int'>
   readonly fiscalDocumentNumber: Prisma.FieldRef<"Purchase", 'String'>
   readonly amount: Prisma.FieldRef<"Purchase", 'Decimal'>
   readonly rewardFundContribution: Prisma.FieldRef<"Purchase", 'Decimal'>
@@ -1517,6 +1702,25 @@ export type PurchaseDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
  * Purchase.registeredByEmployee
  */
 export type Purchase$registeredByEmployeeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CompanyEmployee
+   */
+  select?: Prisma.CompanyEmployeeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CompanyEmployee
+   */
+  omit?: Prisma.CompanyEmployeeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyEmployeeInclude<ExtArgs> | null
+  where?: Prisma.CompanyEmployeeWhereInput
+}
+
+/**
+ * Purchase.responsibleEmployee
+ */
+export type Purchase$responsibleEmployeeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the CompanyEmployee
    */
