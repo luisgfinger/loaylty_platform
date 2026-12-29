@@ -193,6 +193,7 @@ export const CustomerCycleScalarFieldEnum = {
     medianPercentage: 'medianPercentage',
     medianSampleSize: 'medianSampleSize',
     progressEarned: 'progressEarned',
+    dailyProgressLedger: 'dailyProgressLedger',
     status: 'status',
     closedAt: 'closedAt',
     createdAt: 'createdAt'
@@ -242,6 +243,10 @@ export const SortOrder = {
     asc: 'asc',
     desc: 'desc'
 };
+export const NullableJsonNullValueInput = {
+    DbNull: DbNull,
+    JsonNull: JsonNull
+};
 export const NullsOrder = {
     first: 'first',
     last: 'last'
@@ -269,6 +274,15 @@ export const UserOrderByRelevanceFieldEnum = {
 };
 export const PurchaseOrderByRelevanceFieldEnum = {
     fiscalDocumentNumber: 'fiscalDocumentNumber'
+};
+export const JsonNullValueFilter = {
+    DbNull: DbNull,
+    JsonNull: JsonNull,
+    AnyNull: AnyNull
+};
+export const QueryMode = {
+    default: 'default',
+    insensitive: 'insensitive'
 };
 export const RewardCategoryOrderByRelevanceFieldEnum = {
     name: 'name',

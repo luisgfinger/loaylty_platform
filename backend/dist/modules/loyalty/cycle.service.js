@@ -1,6 +1,7 @@
 import { prisma } from "../../lib/prisma.js";
-import { calculateDailyProgress, calculateFrequencyLevel, calculateMedian, calculateRegularity, calculateValueLevel, } from "./loyalty.engine.js";
+import { calculateFrequencyLevel, calculateMedian, calculateRegularity, calculateValueLevel, } from "./loyalty.engine.js";
 import { createPendingCustomerRewardsForProgress, } from "../rewards/customer-reward.service.js";
+import { groupPurchaseDays, readDailyProgressLedger, reconcileDailyProgress, seedLegacyProgressDays, } from "./cycle-progress.js";
 // =====================================================
 // FUNÇÕES DE DATA
 // =====================================================
@@ -172,196 +173,113 @@ async function getCompanyMedian(tx, companyId, periodStart, periodEnd) {
     };
 }
 // =====================================================
-// PROCESSAR PROGRESSO DIÁRIO DE UM CICLO
+// PROGRESSO DIÁRIO POR DATA
 // =====================================================
-/**
- * Processa os dias com compra que já terminaram
- * e ainda não foram contabilizados no ciclo.
- *
- * Não é criada uma tabela diária.
- *
- * CustomerCycle.purchaseDays funciona como o número
- * de dias distintos com compra que já tiveram seu
- * progresso contabilizado.
- *
- * CustomerCycle.progressEarned acumula o progresso
- * já conquistado naquele ciclo.
- *
- * CustomerJourney.progress recebe somente o novo
- * progresso ainda não contabilizado.
- */
-async function processCycleDailyProgress(tx, cycleId, referenceDate) {
-    const cycle = await tx.customerCycle.findUnique({
-        where: {
-            idCustomerCycle: cycleId,
-        },
-        include: {
-            customer: {
-                include: {
-                    companyPerson: true,
-                },
-            },
-        },
-    });
-    if (!cycle) {
-        throw new Error("CYCLE_NOT_FOUND");
-    }
-    if (cycle.status ===
-        "CLOSED") {
-        return;
-    }
-    const customerId = cycle
-        .CompanyCustomer_idCompanyCustomer;
-    const companyId = cycle
-        .customer
-        .companyPerson
-        .Company_idCompany;
-    // Somente dias já encerrados podem gerar progresso.
+// Serializa registros, cancelamentos e processamento de progresso do mesmo cliente.
+// Deve ser a primeira consulta da transação, antes das leituras do ciclo.
+export async function lockCustomerProgress(tx, customerId) {
+    const rows = await tx.$queryRaw `
+    SELECT idCompanyCustomer
+    FROM \`CompanyCustomer\`
+    WHERE idCompanyCustomer = ${customerId}
+    FOR UPDATE
+  `;
+    if (!rows.length)
+        throw new Error("CUSTOMER_NOT_FOUND");
+}
+async function getEligiblePurchaseDays(tx, cycle, referenceDate) {
     const todayStart = startOfDay(referenceDate);
-    const processingEnd = todayStart < cycle.cycleEnd
-        ? todayStart
-        : cycle.cycleEnd;
-    if (processingEnd <=
-        cycle.cycleStart) {
-        return;
-    }
-    // ==================================================
-    // COMPRAS DO CLIENTE ATÉ O FIM DA JANELA PROCESSÁVEL
-    // ==================================================
+    const processingEnd = todayStart < cycle.cycleEnd ? todayStart : cycle.cycleEnd;
+    if (processingEnd <= cycle.cycleStart)
+        return [];
     const purchases = await tx.purchase.findMany({
         where: {
-            CompanyCustomer_idCompanyCustomer: customerId,
+            CompanyCustomer_idCompanyCustomer: cycle.CompanyCustomer_idCompanyCustomer,
             purchaseDate: {
                 gte: cycle.cycleStart,
                 lt: processingEnd,
             },
         },
-        orderBy: {
-            purchaseDate: "asc",
+        select: {
+            purchaseDate: true,
+            amount: true,
         },
+        orderBy: { purchaseDate: "asc" },
     });
-    if (purchases.length === 0) {
-        return;
-    }
-    // ==================================================
-    // DIAS DISTINTOS COM COMPRA
-    // ==================================================
-    const uniquePurchaseDays = [];
-    const seenDays = new Set();
-    for (const purchase of purchases) {
-        const dayKey = getDayKey(purchase.purchaseDate);
-        if (seenDays.has(dayKey)) {
-            continue;
-        }
-        seenDays.add(dayKey);
-        uniquePurchaseDays.push(startOfDay(purchase.purchaseDate));
-    }
-    const alreadyProcessedDays = Math.min(cycle.purchaseDays ?? 0, uniquePurchaseDays.length);
-    if (alreadyProcessedDays >=
-        uniquePurchaseDays.length) {
-        return;
-    }
-    // ==================================================
-    // CALCULAR SOMENTE OS NOVOS DIAS
-    // ==================================================
-    let purchaseCursor = 0;
-    let cumulativeAmount = 0;
-    let progressToAdd = 0;
-    let finalFrequencyLevel = "LOW";
-    let finalValueLevel = "LOW";
-    let finalMedian = null;
-    let finalMedianPercentage = 0;
-    let finalMedianSampleSize = 0;
-    for (let index = 0; index < uniquePurchaseDays.length; index += 1) {
-        const purchaseDay = uniquePurchaseDays[index];
-        const dayEnd = addDays(purchaseDay, 1);
-        // Soma todas as compras do cliente
-        // desde o início do ciclo até o fim
-        // deste dia.
-        while (purchaseCursor <
-            purchases.length &&
-            purchases[purchaseCursor].purchaseDate < dayEnd) {
-            cumulativeAmount +=
-                Number(purchases[purchaseCursor].amount);
-            purchaseCursor += 1;
-        }
-        // Os dias anteriores já foram
-        // contabilizados em execuções passadas.
-        if (index <
-            alreadyProcessedDays) {
-            continue;
-        }
-        const purchaseDays = index + 1;
-        const frequencyLevel = calculateFrequencyLevel(purchaseDays);
-        const medianResult = await getCompanyMedian(tx, companyId, cycle.cycleStart, dayEnd);
-        if (medianResult.median === null ||
-            medianResult.median <= 0) {
-            throw new Error("LOYALTY_MEDIAN_NOT_CONFIGURED");
-        }
-        const medianPercentage = (cumulativeAmount /
-            medianResult.median) * 100;
-        const valueLevel = calculateValueLevel(medianPercentage);
-        const dailyProgress = calculateDailyProgress(frequencyLevel, valueLevel);
-        progressToAdd +=
-            dailyProgress;
-        finalFrequencyLevel =
-            frequencyLevel;
-        finalValueLevel =
-            valueLevel;
-        finalMedian =
-            medianResult.median;
-        finalMedianPercentage =
-            medianPercentage;
-        finalMedianSampleSize =
-            medianResult.sampleSize;
-    }
-    if (progressToAdd <= 0) {
-        return;
-    }
-    const currentCycleProgress = Number(cycle.progressEarned ?? 0);
-    const updatedCycleProgress = Number((currentCycleProgress +
-        progressToAdd).toFixed(2));
-    // ==================================================
-    // ATUALIZAR JORNADA
-    // ==================================================
-    const updatedJourney = await tx.customerJourney.upsert({
-        where: {
-            CompanyCustomer_idCompanyCustomer: customerId,
-        },
-        create: {
-            CompanyCustomer_idCompanyCustomer: customerId,
-            progress: progressToAdd,
-            regularity: 1,
-        },
-        update: {
-            progress: {
-                increment: progressToAdd,
-            },
-        },
+    return groupPurchaseDays(purchases);
+}
+function medianProvider(tx, companyId, cycle) {
+    return (day) => getCompanyMedian(tx, companyId, cycle.cycleStart, addDays(day.start, 1));
+}
+/**
+ * Inicializa os ciclos existentes antes da primeira alteração de compras.
+ * O cursor legado conhece apenas a quantidade de dias, portanto a base é
+ * reconstruída a partir das compras existentes, sem creditar novos pontos.
+ */
+export async function prepareOpenCycleProgressLedger(tx, customerId, companyId, referenceDate = new Date()) {
+    const cycle = await tx.customerCycle.findFirst({
+        where: { CompanyCustomer_idCompanyCustomer: customerId, status: "OPEN" },
+        orderBy: { cycleStart: "desc" },
     });
-    // ==================================================
-    // GERAR RECOMPENSAS PENDENTES POR MARCO
-    // ==================================================
-    const newJourneyProgress = Number(updatedJourney.progress);
-    const previousJourneyProgress = Number((newJourneyProgress -
-        progressToAdd).toFixed(2));
-    await createPendingCustomerRewardsForProgress(tx, customerId, previousJourneyProgress, newJourneyProgress, Number(updatedJourney.regularity));
-    // ==================================================
-    // ATUALIZAR ESTADO DO CICLO
-    // ==================================================
+    if (!cycle || cycle.dailyProgressLedger !== null)
+        return;
+    const days = await getEligiblePurchaseDays(tx, cycle, referenceDate);
+    const ledger = await seedLegacyProgressDays(days, cycle.purchaseDays ?? 0, medianProvider(tx, companyId, cycle));
     await tx.customerCycle.update({
-        where: {
-            idCustomerCycle: cycle.idCustomerCycle,
-        },
+        where: { idCustomerCycle: cycle.idCustomerCycle },
+        data: { dailyProgressLedger: ledger },
+    });
+}
+// Processa apenas dias encerrados do ciclo aberto. Ciclos fechados permanecem
+// congelados, inclusive se uma compra antiga entrar no histórico depois.
+export async function processCycleDailyProgress(tx, cycleId, referenceDate) {
+    const cycle = await tx.customerCycle.findUnique({
+        where: { idCustomerCycle: cycleId },
+        include: { customer: { include: { companyPerson: true } } },
+    });
+    if (!cycle)
+        throw new Error("CYCLE_NOT_FOUND");
+    if (cycle.status === "CLOSED")
+        return;
+    const customerId = cycle.CompanyCustomer_idCompanyCustomer;
+    const companyId = cycle.customer.companyPerson.Company_idCompany;
+    const days = await getEligiblePurchaseDays(tx, cycle, referenceDate);
+    const getMedian = medianProvider(tx, companyId, cycle);
+    const stored = readDailyProgressLedger(cycle.dailyProgressLedger);
+    const previousLedger = stored ?? await seedLegacyProgressDays(days, cycle.purchaseDays ?? 0, getMedian);
+    const result = await reconcileDailyProgress(days, previousLedger, getMedian);
+    if (!result.changed && stored !== null)
+        return;
+    if (result.pointsToAdd > 0) {
+        const updatedJourney = await tx.customerJourney.upsert({
+            where: { CompanyCustomer_idCompanyCustomer: customerId },
+            create: {
+                CompanyCustomer_idCompanyCustomer: customerId,
+                progress: result.pointsToAdd,
+                regularity: 1,
+            },
+            update: { progress: { increment: result.pointsToAdd } },
+        });
+        const newProgress = Number(updatedJourney.progress);
+        const previousProgress = Number((newProgress - result.pointsToAdd).toFixed(2));
+        await createPendingCustomerRewardsForProgress(tx, customerId, previousProgress, newProgress, Number(updatedJourney.regularity));
+    }
+    await tx.customerCycle.update({
+        where: { idCustomerCycle: cycleId },
         data: {
-            purchaseDays: uniquePurchaseDays.length,
-            totalAmount: cumulativeAmount,
-            frequencyLevel: finalFrequencyLevel,
-            valueLevel: finalValueLevel,
-            companyMedian: finalMedian,
-            medianPercentage: Number(finalMedianPercentage.toFixed(2)),
-            medianSampleSize: finalMedianSampleSize,
-            progressEarned: updatedCycleProgress,
+            dailyProgressLedger: result.ledger,
+            ...(result.changed ? {
+                purchaseDays: result.purchaseDays,
+                totalAmount: result.totalAmount,
+                frequencyLevel: result.frequencyLevel,
+                valueLevel: result.lastScore?.valueLevel ?? (result.purchaseDays === 0 ? "LOW" : null),
+                companyMedian: result.lastScore?.median ?? null,
+                medianPercentage: result.lastScore?.medianPercentage ?? null,
+                medianSampleSize: result.lastScore?.sampleSize ?? null,
+            } : {}),
+            ...(result.pointsToAdd > 0 ? {
+                progressEarned: Number((Number(cycle.progressEarned ?? 0) + result.pointsToAdd).toFixed(2)),
+            } : {}),
         },
     });
 }
@@ -374,9 +292,8 @@ async function processCycleDailyProgress(tx, cycleId, referenceDate) {
  * O scheduler chama esta função de hora em hora,
  * porém apenas dias que já terminaram são considerados.
  *
- * Como purchaseDays registra quantos dias distintos
- * já foram contabilizados, execuções repetidas não
- * voltam a somar os mesmos dias.
+ * O controle por data impede creditar os mesmos dias novamente,
+ * inclusive após inserções retroativas e cancelamentos.
  */
 export async function processDailyProgress() {
     const now = new Date();
@@ -390,12 +307,14 @@ export async function processDailyProgress() {
         },
         select: {
             idCustomerCycle: true,
+            CompanyCustomer_idCompanyCustomer: true,
         },
     });
     for (const cycle of openCycles) {
         await prisma.$transaction(async (tx) => {
+            await lockCustomerProgress(tx, cycle.CompanyCustomer_idCompanyCustomer);
             await processCycleDailyProgress(tx, cycle.idCustomerCycle, now);
-        });
+        }, { timeout: 30000 });
     }
 }
 // =====================================================
@@ -672,6 +591,7 @@ export async function ensureCustomerCycle(tx, customerId, referenceDate) {
                     cycleStart,
                     cycleEnd,
                     status: "OPEN",
+                    dailyProgressLedger: [],
                 },
             });
     }
@@ -690,6 +610,7 @@ export async function ensureCustomerCycle(tx, customerId, referenceDate) {
                     cycleStart: nextStart,
                     cycleEnd: nextEnd,
                     status: "OPEN",
+                    dailyProgressLedger: [],
                 },
             });
     }
@@ -721,8 +642,9 @@ export async function processExpiredCycles() {
         .CompanyCustomer_idCompanyCustomer)));
     for (const customerId of customerIds) {
         await prisma.$transaction(async (tx) => {
+            await lockCustomerProgress(tx, customerId);
             await ensureCustomerCycle(tx, customerId, now);
-        });
+        }, { timeout: 30000 });
     }
 }
 // =====================================================
