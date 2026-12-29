@@ -102,6 +102,7 @@ export type CustomerCycleCountAggregateOutputType = {
   medianPercentage: number
   medianSampleSize: number
   progressEarned: number
+  dailyProgressLedger: number
   status: number
   closedAt: number
   createdAt: number
@@ -185,6 +186,7 @@ export type CustomerCycleCountAggregateInputType = {
   medianPercentage?: true
   medianSampleSize?: true
   progressEarned?: true
+  dailyProgressLedger?: true
   status?: true
   closedAt?: true
   createdAt?: true
@@ -291,6 +293,7 @@ export type CustomerCycleGroupByOutputType = {
   medianPercentage: runtime.Decimal | null
   medianSampleSize: number | null
   progressEarned: runtime.Decimal | null
+  dailyProgressLedger: runtime.JsonValue | null
   status: $Enums.CustomerCycleStatus
   closedAt: Date | null
   createdAt: Date
@@ -333,6 +336,7 @@ export type CustomerCycleWhereInput = {
   medianPercentage?: Prisma.DecimalNullableFilter<"CustomerCycle"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: Prisma.IntNullableFilter<"CustomerCycle"> | number | null
   progressEarned?: Prisma.DecimalNullableFilter<"CustomerCycle"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.JsonNullableFilter<"CustomerCycle">
   status?: Prisma.EnumCustomerCycleStatusFilter<"CustomerCycle"> | $Enums.CustomerCycleStatus
   closedAt?: Prisma.DateTimeNullableFilter<"CustomerCycle"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomerCycle"> | Date | string
@@ -353,6 +357,7 @@ export type CustomerCycleOrderByWithRelationInput = {
   medianPercentage?: Prisma.SortOrderInput | Prisma.SortOrder
   medianSampleSize?: Prisma.SortOrderInput | Prisma.SortOrder
   progressEarned?: Prisma.SortOrderInput | Prisma.SortOrder
+  dailyProgressLedger?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -377,6 +382,7 @@ export type CustomerCycleWhereUniqueInput = Prisma.AtLeast<{
   medianPercentage?: Prisma.DecimalNullableFilter<"CustomerCycle"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: Prisma.IntNullableFilter<"CustomerCycle"> | number | null
   progressEarned?: Prisma.DecimalNullableFilter<"CustomerCycle"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.JsonNullableFilter<"CustomerCycle">
   status?: Prisma.EnumCustomerCycleStatusFilter<"CustomerCycle"> | $Enums.CustomerCycleStatus
   closedAt?: Prisma.DateTimeNullableFilter<"CustomerCycle"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomerCycle"> | Date | string
@@ -397,6 +403,7 @@ export type CustomerCycleOrderByWithAggregationInput = {
   medianPercentage?: Prisma.SortOrderInput | Prisma.SortOrder
   medianSampleSize?: Prisma.SortOrderInput | Prisma.SortOrder
   progressEarned?: Prisma.SortOrderInput | Prisma.SortOrder
+  dailyProgressLedger?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -424,6 +431,7 @@ export type CustomerCycleScalarWhereWithAggregatesInput = {
   medianPercentage?: Prisma.DecimalNullableWithAggregatesFilter<"CustomerCycle"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: Prisma.IntNullableWithAggregatesFilter<"CustomerCycle"> | number | null
   progressEarned?: Prisma.DecimalNullableWithAggregatesFilter<"CustomerCycle"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.JsonNullableWithAggregatesFilter<"CustomerCycle">
   status?: Prisma.EnumCustomerCycleStatusWithAggregatesFilter<"CustomerCycle"> | $Enums.CustomerCycleStatus
   closedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CustomerCycle"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CustomerCycle"> | Date | string
@@ -442,6 +450,7 @@ export type CustomerCycleCreateInput = {
   medianPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: number | null
   progressEarned?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.CustomerCycleStatus
   closedAt?: Date | string | null
   createdAt?: Date | string
@@ -462,6 +471,7 @@ export type CustomerCycleUncheckedCreateInput = {
   medianPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: number | null
   progressEarned?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.CustomerCycleStatus
   closedAt?: Date | string | null
   createdAt?: Date | string
@@ -480,6 +490,7 @@ export type CustomerCycleUpdateInput = {
   medianPercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   progressEarned?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumCustomerCycleStatusFieldUpdateOperationsInput | $Enums.CustomerCycleStatus
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -500,6 +511,7 @@ export type CustomerCycleUncheckedUpdateInput = {
   medianPercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   progressEarned?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumCustomerCycleStatusFieldUpdateOperationsInput | $Enums.CustomerCycleStatus
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -519,6 +531,7 @@ export type CustomerCycleCreateManyInput = {
   medianPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: number | null
   progressEarned?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.CustomerCycleStatus
   closedAt?: Date | string | null
   createdAt?: Date | string
@@ -537,6 +550,7 @@ export type CustomerCycleUpdateManyMutationInput = {
   medianPercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   progressEarned?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumCustomerCycleStatusFieldUpdateOperationsInput | $Enums.CustomerCycleStatus
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -556,6 +570,7 @@ export type CustomerCycleUncheckedUpdateManyInput = {
   medianPercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   progressEarned?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumCustomerCycleStatusFieldUpdateOperationsInput | $Enums.CustomerCycleStatus
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -590,6 +605,7 @@ export type CustomerCycleCountOrderByAggregateInput = {
   medianPercentage?: Prisma.SortOrder
   medianSampleSize?: Prisma.SortOrder
   progressEarned?: Prisma.SortOrder
+  dailyProgressLedger?: Prisma.SortOrder
   status?: Prisma.SortOrder
   closedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -724,6 +740,7 @@ export type CustomerCycleCreateWithoutCustomerInput = {
   medianPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: number | null
   progressEarned?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.CustomerCycleStatus
   closedAt?: Date | string | null
   createdAt?: Date | string
@@ -742,6 +759,7 @@ export type CustomerCycleUncheckedCreateWithoutCustomerInput = {
   medianPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: number | null
   progressEarned?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.CustomerCycleStatus
   closedAt?: Date | string | null
   createdAt?: Date | string
@@ -790,6 +808,7 @@ export type CustomerCycleScalarWhereInput = {
   medianPercentage?: Prisma.DecimalNullableFilter<"CustomerCycle"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: Prisma.IntNullableFilter<"CustomerCycle"> | number | null
   progressEarned?: Prisma.DecimalNullableFilter<"CustomerCycle"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.JsonNullableFilter<"CustomerCycle">
   status?: Prisma.EnumCustomerCycleStatusFilter<"CustomerCycle"> | $Enums.CustomerCycleStatus
   closedAt?: Prisma.DateTimeNullableFilter<"CustomerCycle"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomerCycle"> | Date | string
@@ -808,6 +827,7 @@ export type CustomerCycleCreateManyCustomerInput = {
   medianPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: number | null
   progressEarned?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.CustomerCycleStatus
   closedAt?: Date | string | null
   createdAt?: Date | string
@@ -826,6 +846,7 @@ export type CustomerCycleUpdateWithoutCustomerInput = {
   medianPercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   progressEarned?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumCustomerCycleStatusFieldUpdateOperationsInput | $Enums.CustomerCycleStatus
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -844,6 +865,7 @@ export type CustomerCycleUncheckedUpdateWithoutCustomerInput = {
   medianPercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   progressEarned?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumCustomerCycleStatusFieldUpdateOperationsInput | $Enums.CustomerCycleStatus
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -862,6 +884,7 @@ export type CustomerCycleUncheckedUpdateManyWithoutCustomerInput = {
   medianPercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   medianSampleSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   progressEarned?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyProgressLedger?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumCustomerCycleStatusFieldUpdateOperationsInput | $Enums.CustomerCycleStatus
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -883,6 +906,7 @@ export type CustomerCycleSelect<ExtArgs extends runtime.Types.Extensions.Interna
   medianPercentage?: boolean
   medianSampleSize?: boolean
   progressEarned?: boolean
+  dailyProgressLedger?: boolean
   status?: boolean
   closedAt?: boolean
   createdAt?: boolean
@@ -905,12 +929,13 @@ export type CustomerCycleSelectScalar = {
   medianPercentage?: boolean
   medianSampleSize?: boolean
   progressEarned?: boolean
+  dailyProgressLedger?: boolean
   status?: boolean
   closedAt?: boolean
   createdAt?: boolean
 }
 
-export type CustomerCycleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idCustomerCycle" | "CompanyCustomer_idCompanyCustomer" | "cycleStart" | "cycleEnd" | "purchaseDays" | "totalAmount" | "frequencyLevel" | "valueLevel" | "regularityLevel" | "companyMedian" | "medianPercentage" | "medianSampleSize" | "progressEarned" | "status" | "closedAt" | "createdAt", ExtArgs["result"]["customerCycle"]>
+export type CustomerCycleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idCustomerCycle" | "CompanyCustomer_idCompanyCustomer" | "cycleStart" | "cycleEnd" | "purchaseDays" | "totalAmount" | "frequencyLevel" | "valueLevel" | "regularityLevel" | "companyMedian" | "medianPercentage" | "medianSampleSize" | "progressEarned" | "dailyProgressLedger" | "status" | "closedAt" | "createdAt", ExtArgs["result"]["customerCycle"]>
 export type CustomerCycleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.CompanyCustomerDefaultArgs<ExtArgs>
 }
@@ -934,6 +959,7 @@ export type $CustomerCyclePayload<ExtArgs extends runtime.Types.Extensions.Inter
     medianPercentage: runtime.Decimal | null
     medianSampleSize: number | null
     progressEarned: runtime.Decimal | null
+    dailyProgressLedger: runtime.JsonValue | null
     status: $Enums.CustomerCycleStatus
     closedAt: Date | null
     createdAt: Date
@@ -1320,6 +1346,7 @@ export interface CustomerCycleFieldRefs {
   readonly medianPercentage: Prisma.FieldRef<"CustomerCycle", 'Decimal'>
   readonly medianSampleSize: Prisma.FieldRef<"CustomerCycle", 'Int'>
   readonly progressEarned: Prisma.FieldRef<"CustomerCycle", 'Decimal'>
+  readonly dailyProgressLedger: Prisma.FieldRef<"CustomerCycle", 'Json'>
   readonly status: Prisma.FieldRef<"CustomerCycle", 'CustomerCycleStatus'>
   readonly closedAt: Prisma.FieldRef<"CustomerCycle", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"CustomerCycle", 'DateTime'>

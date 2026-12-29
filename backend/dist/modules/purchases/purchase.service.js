@@ -1,31 +1,11 @@
 import { prisma, } from "../../lib/prisma.js";
 import { resolvePurchaseDate } from "./purchase-date.js";
-import { ensureCustomerCycle, } from "../loyalty/cycle.service.js";
+import { ensureCustomerCycle, lockCustomerProgress, prepareOpenCycleProgressLedger, } from "../loyalty/cycle.service.js";
 import { calculateRewardFundContribution, creditRewardFund, debitRewardFund, } from "../rewards/reward.fund.service.js";
 // =====================================================
 // CONSTANTES
 // =====================================================
 const CASHIER_DELETE_WINDOW_SECONDS = 30 * 60;
-// =====================================================
-// FUNÇÕES AUXILIARES DE DATA
-// =====================================================
-function startOfDay(date) {
-    const result = new Date(date);
-    result.setHours(0, 0, 0, 0);
-    return result;
-}
-function addDays(date, days) {
-    const result = new Date(date);
-    result.setDate(result.getDate() +
-        days);
-    return result;
-}
-function getDayKey(date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
-}
 // =====================================================
 // CRIAR COMPRA / VENDA
 // =====================================================
@@ -65,6 +45,7 @@ export async function createPurchase(companyId, employeeId, data) {
     // TRANSAÇÃO
     // ==================================================
     return prisma.$transaction(async (tx) => {
+        await lockCustomerProgress(tx, customer.idCompanyCustomer);
         // ===============================================
         // VALIDAR FUNCIONÁRIO RESPONSÁVEL
         // ===============================================
@@ -91,6 +72,8 @@ export async function createPurchase(companyId, employeeId, data) {
         // ===============================================
         // REGISTRAR VENDA
         // ===============================================
+        // Reconstrói a base legada antes de incluir uma venda que pode alterar dias anteriores.
+        await prepareOpenCycleProgressLedger(tx, customer.idCompanyCustomer, companyId);
         const purchaseDate = resolvePurchaseDate(data.purchaseDate);
         const purchase = await tx.purchase.create({
             data: {
@@ -170,13 +153,24 @@ export async function createPurchase(companyId, employeeId, data) {
                 }
                 : null,
         };
-    });
+    }, { timeout: 30000 });
 }
 // =====================================================
 // EXCLUIR COMPRA / VENDA
 // =====================================================
 export async function deletePurchase(companyId, purchaseId, employeeId, role) {
+    const saleCustomer = await prisma.purchase.findFirst({
+        where: {
+            idPurchase: purchaseId,
+            customer: { companyPerson: { Company_idCompany: companyId } },
+        },
+        select: { CompanyCustomer_idCompanyCustomer: true },
+    });
+    if (!saleCustomer)
+        throw new Error("PURCHASE_NOT_FOUND");
     return prisma.$transaction(async (tx) => {
+        // A primeira consulta serializa o processamento de fidelidade do cliente.
+        await lockCustomerProgress(tx, saleCustomer.CompanyCustomer_idCompanyCustomer);
         // ===============================================
         // LOCALIZAR VENDA
         // ===============================================
@@ -252,90 +246,10 @@ export async function deletePurchase(companyId, purchaseId, employeeId, role) {
                 throw new Error("PURCHASE_DELETE_WINDOW_EXPIRED");
             }
         }
-        // ===============================================
-        // AJUSTAR CURSOR DO CICLO ABERTO
-        //
-        // NÃO retiramos progresso já conquistado.
-        //
-        // CustomerCycle.purchaseDays funciona como
-        // cursor dos dias já processados.
-        // ===============================================
-        const cycle = await tx.customerCycle.findFirst({
-            where: {
-                CompanyCustomer_idCompanyCustomer: purchase
-                    .CompanyCustomer_idCompanyCustomer,
-                status: "OPEN",
-                cycleStart: {
-                    lte: purchase.purchaseDate,
-                },
-                cycleEnd: {
-                    gt: purchase.purchaseDate,
-                },
-            },
-        });
-        if (cycle) {
-            const purchaseDayStart = startOfDay(purchase.purchaseDate);
-            const purchaseDayEnd = addDays(purchaseDayStart, 1);
-            const purchasesOnSameDay = await tx.purchase.count({
-                where: {
-                    CompanyCustomer_idCompanyCustomer: purchase
-                        .CompanyCustomer_idCompanyCustomer,
-                    purchaseDate: {
-                        gte: purchaseDayStart,
-                        lt: purchaseDayEnd,
-                    },
-                },
-            });
-            if (purchasesOnSameDay === 1) {
-                const todayStart = startOfDay(new Date());
-                const purchasesBeforeToday = await tx.purchase.findMany({
-                    where: {
-                        CompanyCustomer_idCompanyCustomer: purchase
-                            .CompanyCustomer_idCompanyCustomer,
-                        purchaseDate: {
-                            gte: cycle.cycleStart,
-                            lt: todayStart,
-                        },
-                    },
-                    select: {
-                        purchaseDate: true,
-                    },
-                    orderBy: {
-                        purchaseDate: "asc",
-                    },
-                });
-                const uniqueDays = [];
-                const seenDays = new Set();
-                for (const item of purchasesBeforeToday) {
-                    const dayKey = getDayKey(item.purchaseDate);
-                    if (seenDays.has(dayKey)) {
-                        continue;
-                    }
-                    seenDays.add(dayKey);
-                    uniqueDays.push(dayKey);
-                }
-                const deletedDayKey = getDayKey(purchase.purchaseDate);
-                const deletedDayIndex = uniqueDays.indexOf(deletedDayKey);
-                const processedDays = cycle.purchaseDays ??
-                    0;
-                const deletedDayWasProcessed = deletedDayIndex >= 0 &&
-                    deletedDayIndex <
-                        processedDays;
-                if (deletedDayWasProcessed &&
-                    processedDays > 0) {
-                    await tx.customerCycle.update({
-                        where: {
-                            idCustomerCycle: cycle
-                                .idCustomerCycle,
-                        },
-                        data: {
-                            purchaseDays: processedDays -
-                                1,
-                        },
-                    });
-                }
-            }
-        }
+        // Inicializa os dias legados antes de excluir a compra.
+        // O controle diário preserva os créditos anteriores, inclusive os dias
+        // sem vendas após o estorno; assim a mesma data não é premiada novamente.
+        await prepareOpenCycleProgressLedger(tx, purchase.CompanyCustomer_idCompanyCustomer, companyId);
         // ===============================================
         // ESTORNAR CONTRIBUIÇÃO DA VENDA
         // ===============================================
@@ -366,7 +280,7 @@ export async function deletePurchase(companyId, purchaseId, employeeId, role) {
             purchaseDate: purchase
                 .purchaseDate,
         };
-    });
+    }, { timeout: 30000 });
 }
 // =====================================================
 // LISTAR TODAS AS COMPRAS DA EMPRESA

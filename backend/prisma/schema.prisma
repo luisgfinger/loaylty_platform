@@ -300,7 +300,10 @@ model CustomerCycle {
   medianPercentage Decimal? @db.Decimal(8, 2)
   medianSampleSize Int?
 
-  progressEarned Decimal? @db.Decimal(4, 2)
+  progressEarned Decimal? @db.Decimal(10, 2)
+
+  // Controle por data, inclusive após cancelamento. Null identifica ciclos legados.
+  dailyProgressLedger Json?
 
   status CustomerCycleStatus @default(OPEN)
 

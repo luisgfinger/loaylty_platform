@@ -22,8 +22,8 @@ export function startCycleScheduler(logger) {
     // quando o backend inicia.
     void run();
     // Depois verifica de hora em hora.
-    // Como somente dias já encerrados são processados,
-    // rodar várias vezes não soma progresso novamente.
+    // O controle diário é idempotente: rodar várias vezes
+    // não soma novamente o progresso já creditado.
     const timer = setInterval(() => {
         void run();
     }, ONE_HOUR);

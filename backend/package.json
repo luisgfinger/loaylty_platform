@@ -6,6 +6,7 @@
     "dev": "tsx watch src/server.ts",
     "typecheck": "tsc --noEmit",
     "test:purchase-date": "node --import tsx --test tests/purchase-date.test.ts",
+    "test:cycle-progress": "node --import tsx --test tests/cycle-progress.test.ts tests/cycle-service-progress.test.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js"
   },
