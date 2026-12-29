@@ -69,6 +69,13 @@ export function calculateValueLevel(
  *
  * A frequência e o valor recebidos representam o estado
  * acumulado do ciclo até o fim daquele dia.
+ *
+ * Progressão atual dobrada:
+ *
+ * LOW + LOW = 2
+ * HIGH + MEDIUM/HIGH = 6
+ * MEDIUM + HIGH = 5
+ * Demais combinações = 3
  */
 export function calculateDailyProgress(
   frequency: FrequencyLevelType,
@@ -79,7 +86,7 @@ export function calculateDailyProgress(
     frequency === "LOW" &&
     value === "LOW"
   ) {
-    return 1;
+    return 2;
   }
 
   // Frequência alta + valor médio ou alto.
@@ -87,7 +94,7 @@ export function calculateDailyProgress(
     frequency === "HIGH" &&
     value !== "LOW"
   ) {
-    return 3;
+    return 6;
   }
 
   // Frequência média + valor alto.
@@ -95,11 +102,11 @@ export function calculateDailyProgress(
     frequency === "MEDIUM" &&
     value === "HIGH"
   ) {
-    return 2.5;
+    return 5;
   }
 
   // Demais combinações.
-  return 1.5;
+  return 3;
 }
 
 
