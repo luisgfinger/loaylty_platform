@@ -82,7 +82,9 @@ export async function purchaseRoutes(
           .status(400)
           .send({
             error:
-              "Dados inválidos",
+              parsed.error.issues.find(
+                (issue) => issue.path[0] === "purchaseDate"
+              )?.message ?? "Dados inválidos",
 
             details:
               parsed

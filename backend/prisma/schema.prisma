@@ -229,6 +229,7 @@ model Purchase {
   rewardFundContribution Decimal @default(0) @db.Decimal(14, 4)
 
   purchaseDate DateTime @default(now())
+  registeredAt DateTime @default(now())
 
   customer             CompanyCustomer  @relation(fields: [CompanyCustomer_idCompanyCustomer], references: [idCompanyCustomer])
   registeredByEmployee CompanyEmployee? @relation("PurchaseRegisteredBy", fields: [RegisteredByEmployee_idCompanyEmployee], references: [idCompanyEmployee])

@@ -1,4 +1,5 @@
 import { prisma, } from "../../lib/prisma.js";
+import { resolvePurchaseDate } from "./purchase-date.js";
 import { ensureCustomerCycle, } from "../loyalty/cycle.service.js";
 import { calculateRewardFundContribution, creditRewardFund, debitRewardFund, } from "../rewards/reward.fund.service.js";
 // =====================================================
@@ -90,6 +91,7 @@ export async function createPurchase(companyId, employeeId, data) {
         // ===============================================
         // REGISTRAR VENDA
         // ===============================================
+        const purchaseDate = resolvePurchaseDate(data.purchaseDate);
         const purchase = await tx.purchase.create({
             data: {
                 CompanyCustomer_idCompanyCustomer: customer
@@ -99,6 +101,7 @@ export async function createPurchase(companyId, employeeId, data) {
                     .fiscalDocumentNumber,
                 amount: data.amount,
                 rewardFundContribution,
+                ...(purchaseDate ? { purchaseDate } : {}),
             },
         });
         // ===============================================
@@ -128,6 +131,7 @@ export async function createPurchase(companyId, employeeId, data) {
                 .toString(),
             purchaseDate: purchase
                 .purchaseDate,
+            registeredAt: purchase.registeredAt,
             customer: {
                 idCompanyCustomer: customer
                     .idCompanyCustomer,
@@ -219,14 +223,14 @@ export async function deletePurchase(companyId, purchaseId, employeeId, role) {
             // - Node.js
             // - Windows
             //
-            // purchaseDate e CURRENT_TIMESTAMP são
+            // registeredAt e CURRENT_TIMESTAMP são
             // comparados pelo mesmo servidor MySQL.
             // ---------------------------------------------
             const timingRows = await tx.$queryRaw `
             SELECT
               TIMESTAMPDIFF(
                 SECOND,
-                purchaseDate,
+                registeredAt,
                 CURRENT_TIMESTAMP(3)
               ) AS elapsedSeconds
             FROM \`Purchase\`
@@ -407,6 +411,7 @@ export async function listCompanyPurchases(companyId) {
                 .toString(),
             purchaseDate: purchase
                 .purchaseDate,
+            registeredAt: purchase.registeredAt,
             amount: purchase
                 .amount
                 .toString(),
@@ -529,6 +534,7 @@ export async function listCustomerPurchases(companyId, cpf) {
                 .toString(),
             purchaseDate: purchase
                 .purchaseDate,
+            registeredAt: purchase.registeredAt,
             registeredBy: purchase
                 .registeredByEmployee
                 ? {

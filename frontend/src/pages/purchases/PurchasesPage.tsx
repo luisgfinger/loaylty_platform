@@ -304,6 +304,9 @@ function PurchaseRegistrationForm() {
   ] =
     useState('')
 
+  const [manualPurchaseDate, setManualPurchaseDate] = useState<string | null>(null)
+  const [purchaseDateError, setPurchaseDateError] = useState('')
+
 
   const [
     customer,
@@ -693,6 +696,8 @@ function PurchaseRegistrationForm() {
     setCpfError('')
     setCustomer(null)
     setError('')
+    setManualPurchaseDate(null)
+    setPurchaseDateError('')
   }
 
 
@@ -786,6 +791,15 @@ function PurchaseRegistrationForm() {
     setError('')
     setFiscalDocumentError('')
     setAmountError('')
+    setPurchaseDateError('')
+
+    const today = localDateKey(new Date())
+    const purchaseDate = manualPurchaseDate ?? today
+
+    if (!purchaseDate || purchaseDate < '1000-01-01' || purchaseDate > today) {
+      setPurchaseDateError('Informe uma data válida, até a data de hoje.')
+      return
+    }
 
 
     const normalizedFiscalDocumentNumber =
@@ -855,6 +869,8 @@ function PurchaseRegistrationForm() {
 
             amount:
               purchaseAmount,
+
+            purchaseDate,
           },
           token,
         )
@@ -909,6 +925,7 @@ function PurchaseRegistrationForm() {
 
       setAmount('')
       setFiscalDocumentNumber('')
+      setManualPurchaseDate(null)
 
     } catch (
       requestError
@@ -960,7 +977,7 @@ function PurchaseRegistrationForm() {
 
         <p>
           Localize o cliente, confirme sua
-          identidade e informe o valor.
+          identidade e informe os dados da compra.
         </p>
       </div>
 
@@ -1078,6 +1095,30 @@ function PurchaseRegistrationForm() {
             }
             noValidate
           >
+            <div className="form-field">
+              <label htmlFor="purchase-date">Data da venda</label>
+              <input
+                id="purchase-date"
+                type="date"
+                value={manualPurchaseDate ?? localDateKey(new Date())}
+                min="1000-01-01"
+                max={localDateKey(new Date())}
+                onChange={(event) => {
+                  setManualPurchaseDate(event.target.value)
+                  setPurchaseDateError('')
+                }}
+                disabled={isSubmitting || isCancelling}
+                required
+                aria-invalid={Boolean(purchaseDateError)}
+                aria-describedby={purchaseDateError ? 'purchase-date-error' : undefined}
+              />
+              {purchaseDateError && (
+                <p className="form-field-error" id="purchase-date-error">
+                  {purchaseDateError}
+                </p>
+              )}
+            </div>
+
             <div className="form-field">
               <label htmlFor="purchase-fiscal-document">
                 Nº da nota ou cupom fiscal
@@ -1256,6 +1297,7 @@ type CancellablePurchase =
     | 'idPurchase'
     | 'amount'
     | 'purchaseDate'
+    | 'registeredAt'
   >
 
 
@@ -1620,7 +1662,7 @@ export function PurchaseHistoryPage() {
         `Tem certeza que deseja cancelar esta venda?\n\n` +
         `Cliente: ${customerName}\n` +
         `Valor: ${formatCurrency(purchase.amount)}\n` +
-        `Data: ${formatDateTime(purchase.purchaseDate)}\n\n` +
+        `Data: ${formatPurchaseDate(purchase)}\n\n` +
         `A venda será excluída e a contribuição ao fundo de recompensas será estornada.\n\n` +
         `O progresso de fidelidade já concedido não será alterado.`,
       )
@@ -2470,10 +2512,7 @@ function PurchaseHistory({
                                   .purchaseDate
                               }
                             >
-                              {formatDateTime(
-                                purchase
-                                  .purchaseDate,
-                              )}
+                              {formatPurchaseDate(purchase)}
                             </time>
                           </td>
 
@@ -2642,10 +2681,7 @@ function PurchaseHistory({
                                 .purchaseDate
                             }
                           >
-                            {formatDateTime(
-                              purchase
-                                .purchaseDate,
-                            )}
+                            {formatPurchaseDate(purchase)}
                           </time>
                         </td>
 
@@ -2931,6 +2967,22 @@ function formatDateTime(
   )
 }
 
+function localDateKey(date: Date) {
+  const year = String(date.getFullYear()).padStart(4, '0')
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+// Em vendas retroativas, só a data foi informada; não exiba um horário fictício.
+function formatPurchaseDate(purchase: Pick<Purchase, 'purchaseDate' | 'registeredAt'>) {
+  const saleDate = new Date(purchase.purchaseDate)
+  if (purchase.registeredAt && localDateKey(saleDate) !== localDateKey(new Date(purchase.registeredAt))) {
+    return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(saleDate)
+  }
+  return formatDateTime(purchase.purchaseDate)
+}
+
 
 // =====================================================
 // ERROS
@@ -2952,7 +3004,9 @@ function getPurchaseError(
     ) {
       return action ===
         'create'
-        ? 'Revise o CPF e o valor informado.'
+        ? (error.message === 'Dados inválidos'
+            ? 'Revise o CPF, a nota, o valor e a data da venda.'
+            : error.message)
         : 'Informe um CPF válido.'
     }
 
