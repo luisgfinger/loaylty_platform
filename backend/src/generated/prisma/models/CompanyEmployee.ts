@@ -244,6 +244,7 @@ export type CompanyEmployeeWhereInput = {
   role?: Prisma.XOR<Prisma.UserRolesNullableScalarRelationFilter, Prisma.UserRolesWhereInput> | null
   registeredCustomers?: Prisma.CompanyCustomerListRelationFilter
   registeredPurchases?: Prisma.PurchaseListRelationFilter
+  responsiblePurchases?: Prisma.PurchaseListRelationFilter
   reviewedRewards?: Prisma.CustomerRewardListRelationFilter
 }
 
@@ -259,6 +260,7 @@ export type CompanyEmployeeOrderByWithRelationInput = {
   role?: Prisma.UserRolesOrderByWithRelationInput
   registeredCustomers?: Prisma.CompanyCustomerOrderByRelationAggregateInput
   registeredPurchases?: Prisma.PurchaseOrderByRelationAggregateInput
+  responsiblePurchases?: Prisma.PurchaseOrderByRelationAggregateInput
   reviewedRewards?: Prisma.CustomerRewardOrderByRelationAggregateInput
 }
 
@@ -277,6 +279,7 @@ export type CompanyEmployeeWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.XOR<Prisma.UserRolesNullableScalarRelationFilter, Prisma.UserRolesWhereInput> | null
   registeredCustomers?: Prisma.CompanyCustomerListRelationFilter
   registeredPurchases?: Prisma.PurchaseListRelationFilter
+  responsiblePurchases?: Prisma.PurchaseListRelationFilter
   reviewedRewards?: Prisma.CustomerRewardListRelationFilter
 }, "idCompanyEmployee" | "CompanyPerson_idCompanyPerson">
 
@@ -317,6 +320,7 @@ export type CompanyEmployeeCreateInput = {
   role?: Prisma.UserRolesCreateNestedOneWithoutEmployeesInput
   registeredCustomers?: Prisma.CompanyCustomerCreateNestedManyWithoutRegisteredByEmployeeInput
   registeredPurchases?: Prisma.PurchaseCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseCreateNestedManyWithoutResponsibleEmployeeInput
   reviewedRewards?: Prisma.CustomerRewardCreateNestedManyWithoutReviewedByEmployeeInput
 }
 
@@ -330,6 +334,7 @@ export type CompanyEmployeeUncheckedCreateInput = {
   createdAt?: Date | string
   registeredCustomers?: Prisma.CompanyCustomerUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
   registeredPurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutResponsibleEmployeeInput
   reviewedRewards?: Prisma.CustomerRewardUncheckedCreateNestedManyWithoutReviewedByEmployeeInput
 }
 
@@ -342,6 +347,7 @@ export type CompanyEmployeeUpdateInput = {
   role?: Prisma.UserRolesUpdateOneWithoutEmployeesNestedInput
   registeredCustomers?: Prisma.CompanyCustomerUpdateManyWithoutRegisteredByEmployeeNestedInput
   registeredPurchases?: Prisma.PurchaseUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUpdateManyWithoutResponsibleEmployeeNestedInput
   reviewedRewards?: Prisma.CustomerRewardUpdateManyWithoutReviewedByEmployeeNestedInput
 }
 
@@ -355,6 +361,7 @@ export type CompanyEmployeeUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredCustomers?: Prisma.CompanyCustomerUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
   registeredPurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutResponsibleEmployeeNestedInput
   reviewedRewards?: Prisma.CustomerRewardUncheckedUpdateManyWithoutReviewedByEmployeeNestedInput
 }
 
@@ -546,6 +553,12 @@ export type CompanyEmployeeCreateNestedOneWithoutRegisteredPurchasesInput = {
   connect?: Prisma.CompanyEmployeeWhereUniqueInput
 }
 
+export type CompanyEmployeeCreateNestedOneWithoutResponsiblePurchasesInput = {
+  create?: Prisma.XOR<Prisma.CompanyEmployeeCreateWithoutResponsiblePurchasesInput, Prisma.CompanyEmployeeUncheckedCreateWithoutResponsiblePurchasesInput>
+  connectOrCreate?: Prisma.CompanyEmployeeCreateOrConnectWithoutResponsiblePurchasesInput
+  connect?: Prisma.CompanyEmployeeWhereUniqueInput
+}
+
 export type CompanyEmployeeUpdateOneWithoutRegisteredPurchasesNestedInput = {
   create?: Prisma.XOR<Prisma.CompanyEmployeeCreateWithoutRegisteredPurchasesInput, Prisma.CompanyEmployeeUncheckedCreateWithoutRegisteredPurchasesInput>
   connectOrCreate?: Prisma.CompanyEmployeeCreateOrConnectWithoutRegisteredPurchasesInput
@@ -554,6 +567,16 @@ export type CompanyEmployeeUpdateOneWithoutRegisteredPurchasesNestedInput = {
   delete?: Prisma.CompanyEmployeeWhereInput | boolean
   connect?: Prisma.CompanyEmployeeWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyEmployeeUpdateToOneWithWhereWithoutRegisteredPurchasesInput, Prisma.CompanyEmployeeUpdateWithoutRegisteredPurchasesInput>, Prisma.CompanyEmployeeUncheckedUpdateWithoutRegisteredPurchasesInput>
+}
+
+export type CompanyEmployeeUpdateOneWithoutResponsiblePurchasesNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyEmployeeCreateWithoutResponsiblePurchasesInput, Prisma.CompanyEmployeeUncheckedCreateWithoutResponsiblePurchasesInput>
+  connectOrCreate?: Prisma.CompanyEmployeeCreateOrConnectWithoutResponsiblePurchasesInput
+  upsert?: Prisma.CompanyEmployeeUpsertWithoutResponsiblePurchasesInput
+  disconnect?: Prisma.CompanyEmployeeWhereInput | boolean
+  delete?: Prisma.CompanyEmployeeWhereInput | boolean
+  connect?: Prisma.CompanyEmployeeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyEmployeeUpdateToOneWithWhereWithoutResponsiblePurchasesInput, Prisma.CompanyEmployeeUpdateWithoutResponsiblePurchasesInput>, Prisma.CompanyEmployeeUncheckedUpdateWithoutResponsiblePurchasesInput>
 }
 
 export type CompanyEmployeeCreateNestedOneWithoutReviewedRewardsInput = {
@@ -580,6 +603,7 @@ export type CompanyEmployeeCreateWithoutCompanyPersonInput = {
   role?: Prisma.UserRolesCreateNestedOneWithoutEmployeesInput
   registeredCustomers?: Prisma.CompanyCustomerCreateNestedManyWithoutRegisteredByEmployeeInput
   registeredPurchases?: Prisma.PurchaseCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseCreateNestedManyWithoutResponsibleEmployeeInput
   reviewedRewards?: Prisma.CustomerRewardCreateNestedManyWithoutReviewedByEmployeeInput
 }
 
@@ -592,6 +616,7 @@ export type CompanyEmployeeUncheckedCreateWithoutCompanyPersonInput = {
   createdAt?: Date | string
   registeredCustomers?: Prisma.CompanyCustomerUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
   registeredPurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutResponsibleEmployeeInput
   reviewedRewards?: Prisma.CustomerRewardUncheckedCreateNestedManyWithoutReviewedByEmployeeInput
 }
 
@@ -619,6 +644,7 @@ export type CompanyEmployeeUpdateWithoutCompanyPersonInput = {
   role?: Prisma.UserRolesUpdateOneWithoutEmployeesNestedInput
   registeredCustomers?: Prisma.CompanyCustomerUpdateManyWithoutRegisteredByEmployeeNestedInput
   registeredPurchases?: Prisma.PurchaseUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUpdateManyWithoutResponsibleEmployeeNestedInput
   reviewedRewards?: Prisma.CustomerRewardUpdateManyWithoutReviewedByEmployeeNestedInput
 }
 
@@ -631,6 +657,7 @@ export type CompanyEmployeeUncheckedUpdateWithoutCompanyPersonInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredCustomers?: Prisma.CompanyCustomerUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
   registeredPurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutResponsibleEmployeeNestedInput
   reviewedRewards?: Prisma.CustomerRewardUncheckedUpdateManyWithoutReviewedByEmployeeNestedInput
 }
 
@@ -642,6 +669,7 @@ export type CompanyEmployeeCreateWithoutRoleInput = {
   companyPerson: Prisma.CompanyPersonCreateNestedOneWithoutEmployeeInput
   registeredCustomers?: Prisma.CompanyCustomerCreateNestedManyWithoutRegisteredByEmployeeInput
   registeredPurchases?: Prisma.PurchaseCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseCreateNestedManyWithoutResponsibleEmployeeInput
   reviewedRewards?: Prisma.CustomerRewardCreateNestedManyWithoutReviewedByEmployeeInput
 }
 
@@ -654,6 +682,7 @@ export type CompanyEmployeeUncheckedCreateWithoutRoleInput = {
   createdAt?: Date | string
   registeredCustomers?: Prisma.CompanyCustomerUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
   registeredPurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutResponsibleEmployeeInput
   reviewedRewards?: Prisma.CustomerRewardUncheckedCreateNestedManyWithoutReviewedByEmployeeInput
 }
 
@@ -704,6 +733,7 @@ export type CompanyEmployeeCreateWithoutRegisteredCustomersInput = {
   companyPerson: Prisma.CompanyPersonCreateNestedOneWithoutEmployeeInput
   role?: Prisma.UserRolesCreateNestedOneWithoutEmployeesInput
   registeredPurchases?: Prisma.PurchaseCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseCreateNestedManyWithoutResponsibleEmployeeInput
   reviewedRewards?: Prisma.CustomerRewardCreateNestedManyWithoutReviewedByEmployeeInput
 }
 
@@ -716,6 +746,7 @@ export type CompanyEmployeeUncheckedCreateWithoutRegisteredCustomersInput = {
   isActive?: boolean
   createdAt?: Date | string
   registeredPurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutResponsibleEmployeeInput
   reviewedRewards?: Prisma.CustomerRewardUncheckedCreateNestedManyWithoutReviewedByEmployeeInput
 }
 
@@ -743,6 +774,7 @@ export type CompanyEmployeeUpdateWithoutRegisteredCustomersInput = {
   companyPerson?: Prisma.CompanyPersonUpdateOneRequiredWithoutEmployeeNestedInput
   role?: Prisma.UserRolesUpdateOneWithoutEmployeesNestedInput
   registeredPurchases?: Prisma.PurchaseUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUpdateManyWithoutResponsibleEmployeeNestedInput
   reviewedRewards?: Prisma.CustomerRewardUpdateManyWithoutReviewedByEmployeeNestedInput
 }
 
@@ -755,6 +787,7 @@ export type CompanyEmployeeUncheckedUpdateWithoutRegisteredCustomersInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredPurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutResponsibleEmployeeNestedInput
   reviewedRewards?: Prisma.CustomerRewardUncheckedUpdateManyWithoutReviewedByEmployeeNestedInput
 }
 
@@ -766,6 +799,7 @@ export type CompanyEmployeeCreateWithoutRegisteredPurchasesInput = {
   companyPerson: Prisma.CompanyPersonCreateNestedOneWithoutEmployeeInput
   role?: Prisma.UserRolesCreateNestedOneWithoutEmployeesInput
   registeredCustomers?: Prisma.CompanyCustomerCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseCreateNestedManyWithoutResponsibleEmployeeInput
   reviewedRewards?: Prisma.CustomerRewardCreateNestedManyWithoutReviewedByEmployeeInput
 }
 
@@ -778,12 +812,43 @@ export type CompanyEmployeeUncheckedCreateWithoutRegisteredPurchasesInput = {
   isActive?: boolean
   createdAt?: Date | string
   registeredCustomers?: Prisma.CompanyCustomerUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutResponsibleEmployeeInput
   reviewedRewards?: Prisma.CustomerRewardUncheckedCreateNestedManyWithoutReviewedByEmployeeInput
 }
 
 export type CompanyEmployeeCreateOrConnectWithoutRegisteredPurchasesInput = {
   where: Prisma.CompanyEmployeeWhereUniqueInput
   create: Prisma.XOR<Prisma.CompanyEmployeeCreateWithoutRegisteredPurchasesInput, Prisma.CompanyEmployeeUncheckedCreateWithoutRegisteredPurchasesInput>
+}
+
+export type CompanyEmployeeCreateWithoutResponsiblePurchasesInput = {
+  admissionDate?: Date | string | null
+  terminationDate?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  companyPerson: Prisma.CompanyPersonCreateNestedOneWithoutEmployeeInput
+  role?: Prisma.UserRolesCreateNestedOneWithoutEmployeesInput
+  registeredCustomers?: Prisma.CompanyCustomerCreateNestedManyWithoutRegisteredByEmployeeInput
+  registeredPurchases?: Prisma.PurchaseCreateNestedManyWithoutRegisteredByEmployeeInput
+  reviewedRewards?: Prisma.CustomerRewardCreateNestedManyWithoutReviewedByEmployeeInput
+}
+
+export type CompanyEmployeeUncheckedCreateWithoutResponsiblePurchasesInput = {
+  idCompanyEmployee?: number
+  CompanyPerson_idCompanyPerson: number
+  UserRoles_idRole?: number | null
+  admissionDate?: Date | string | null
+  terminationDate?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  registeredCustomers?: Prisma.CompanyCustomerUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
+  registeredPurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
+  reviewedRewards?: Prisma.CustomerRewardUncheckedCreateNestedManyWithoutReviewedByEmployeeInput
+}
+
+export type CompanyEmployeeCreateOrConnectWithoutResponsiblePurchasesInput = {
+  where: Prisma.CompanyEmployeeWhereUniqueInput
+  create: Prisma.XOR<Prisma.CompanyEmployeeCreateWithoutResponsiblePurchasesInput, Prisma.CompanyEmployeeUncheckedCreateWithoutResponsiblePurchasesInput>
 }
 
 export type CompanyEmployeeUpsertWithoutRegisteredPurchasesInput = {
@@ -805,6 +870,7 @@ export type CompanyEmployeeUpdateWithoutRegisteredPurchasesInput = {
   companyPerson?: Prisma.CompanyPersonUpdateOneRequiredWithoutEmployeeNestedInput
   role?: Prisma.UserRolesUpdateOneWithoutEmployeesNestedInput
   registeredCustomers?: Prisma.CompanyCustomerUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUpdateManyWithoutResponsibleEmployeeNestedInput
   reviewedRewards?: Prisma.CustomerRewardUpdateManyWithoutReviewedByEmployeeNestedInput
 }
 
@@ -817,6 +883,43 @@ export type CompanyEmployeeUncheckedUpdateWithoutRegisteredPurchasesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredCustomers?: Prisma.CompanyCustomerUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutResponsibleEmployeeNestedInput
+  reviewedRewards?: Prisma.CustomerRewardUncheckedUpdateManyWithoutReviewedByEmployeeNestedInput
+}
+
+export type CompanyEmployeeUpsertWithoutResponsiblePurchasesInput = {
+  update: Prisma.XOR<Prisma.CompanyEmployeeUpdateWithoutResponsiblePurchasesInput, Prisma.CompanyEmployeeUncheckedUpdateWithoutResponsiblePurchasesInput>
+  create: Prisma.XOR<Prisma.CompanyEmployeeCreateWithoutResponsiblePurchasesInput, Prisma.CompanyEmployeeUncheckedCreateWithoutResponsiblePurchasesInput>
+  where?: Prisma.CompanyEmployeeWhereInput
+}
+
+export type CompanyEmployeeUpdateToOneWithWhereWithoutResponsiblePurchasesInput = {
+  where?: Prisma.CompanyEmployeeWhereInput
+  data: Prisma.XOR<Prisma.CompanyEmployeeUpdateWithoutResponsiblePurchasesInput, Prisma.CompanyEmployeeUncheckedUpdateWithoutResponsiblePurchasesInput>
+}
+
+export type CompanyEmployeeUpdateWithoutResponsiblePurchasesInput = {
+  admissionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terminationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  companyPerson?: Prisma.CompanyPersonUpdateOneRequiredWithoutEmployeeNestedInput
+  role?: Prisma.UserRolesUpdateOneWithoutEmployeesNestedInput
+  registeredCustomers?: Prisma.CompanyCustomerUpdateManyWithoutRegisteredByEmployeeNestedInput
+  registeredPurchases?: Prisma.PurchaseUpdateManyWithoutRegisteredByEmployeeNestedInput
+  reviewedRewards?: Prisma.CustomerRewardUpdateManyWithoutReviewedByEmployeeNestedInput
+}
+
+export type CompanyEmployeeUncheckedUpdateWithoutResponsiblePurchasesInput = {
+  idCompanyEmployee?: Prisma.IntFieldUpdateOperationsInput | number
+  CompanyPerson_idCompanyPerson?: Prisma.IntFieldUpdateOperationsInput | number
+  UserRoles_idRole?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  admissionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terminationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredCustomers?: Prisma.CompanyCustomerUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
+  registeredPurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
   reviewedRewards?: Prisma.CustomerRewardUncheckedUpdateManyWithoutReviewedByEmployeeNestedInput
 }
 
@@ -829,6 +932,7 @@ export type CompanyEmployeeCreateWithoutReviewedRewardsInput = {
   role?: Prisma.UserRolesCreateNestedOneWithoutEmployeesInput
   registeredCustomers?: Prisma.CompanyCustomerCreateNestedManyWithoutRegisteredByEmployeeInput
   registeredPurchases?: Prisma.PurchaseCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseCreateNestedManyWithoutResponsibleEmployeeInput
 }
 
 export type CompanyEmployeeUncheckedCreateWithoutReviewedRewardsInput = {
@@ -841,6 +945,7 @@ export type CompanyEmployeeUncheckedCreateWithoutReviewedRewardsInput = {
   createdAt?: Date | string
   registeredCustomers?: Prisma.CompanyCustomerUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
   registeredPurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutRegisteredByEmployeeInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutResponsibleEmployeeInput
 }
 
 export type CompanyEmployeeCreateOrConnectWithoutReviewedRewardsInput = {
@@ -868,6 +973,7 @@ export type CompanyEmployeeUpdateWithoutReviewedRewardsInput = {
   role?: Prisma.UserRolesUpdateOneWithoutEmployeesNestedInput
   registeredCustomers?: Prisma.CompanyCustomerUpdateManyWithoutRegisteredByEmployeeNestedInput
   registeredPurchases?: Prisma.PurchaseUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUpdateManyWithoutResponsibleEmployeeNestedInput
 }
 
 export type CompanyEmployeeUncheckedUpdateWithoutReviewedRewardsInput = {
@@ -880,6 +986,7 @@ export type CompanyEmployeeUncheckedUpdateWithoutReviewedRewardsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredCustomers?: Prisma.CompanyCustomerUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
   registeredPurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutResponsibleEmployeeNestedInput
 }
 
 export type CompanyEmployeeCreateManyRoleInput = {
@@ -899,6 +1006,7 @@ export type CompanyEmployeeUpdateWithoutRoleInput = {
   companyPerson?: Prisma.CompanyPersonUpdateOneRequiredWithoutEmployeeNestedInput
   registeredCustomers?: Prisma.CompanyCustomerUpdateManyWithoutRegisteredByEmployeeNestedInput
   registeredPurchases?: Prisma.PurchaseUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUpdateManyWithoutResponsibleEmployeeNestedInput
   reviewedRewards?: Prisma.CustomerRewardUpdateManyWithoutReviewedByEmployeeNestedInput
 }
 
@@ -911,6 +1019,7 @@ export type CompanyEmployeeUncheckedUpdateWithoutRoleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredCustomers?: Prisma.CompanyCustomerUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
   registeredPurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeNestedInput
+  responsiblePurchases?: Prisma.PurchaseUncheckedUpdateManyWithoutResponsibleEmployeeNestedInput
   reviewedRewards?: Prisma.CustomerRewardUncheckedUpdateManyWithoutReviewedByEmployeeNestedInput
 }
 
@@ -931,12 +1040,14 @@ export type CompanyEmployeeUncheckedUpdateManyWithoutRoleInput = {
 export type CompanyEmployeeCountOutputType = {
   registeredCustomers: number
   registeredPurchases: number
+  responsiblePurchases: number
   reviewedRewards: number
 }
 
 export type CompanyEmployeeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   registeredCustomers?: boolean | CompanyEmployeeCountOutputTypeCountRegisteredCustomersArgs
   registeredPurchases?: boolean | CompanyEmployeeCountOutputTypeCountRegisteredPurchasesArgs
+  responsiblePurchases?: boolean | CompanyEmployeeCountOutputTypeCountResponsiblePurchasesArgs
   reviewedRewards?: boolean | CompanyEmployeeCountOutputTypeCountReviewedRewardsArgs
 }
 
@@ -967,6 +1078,13 @@ export type CompanyEmployeeCountOutputTypeCountRegisteredPurchasesArgs<ExtArgs e
 /**
  * CompanyEmployeeCountOutputType without action
  */
+export type CompanyEmployeeCountOutputTypeCountResponsiblePurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseWhereInput
+}
+
+/**
+ * CompanyEmployeeCountOutputType without action
+ */
 export type CompanyEmployeeCountOutputTypeCountReviewedRewardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CustomerRewardWhereInput
 }
@@ -984,6 +1102,7 @@ export type CompanyEmployeeSelect<ExtArgs extends runtime.Types.Extensions.Inter
   role?: boolean | Prisma.CompanyEmployee$roleArgs<ExtArgs>
   registeredCustomers?: boolean | Prisma.CompanyEmployee$registeredCustomersArgs<ExtArgs>
   registeredPurchases?: boolean | Prisma.CompanyEmployee$registeredPurchasesArgs<ExtArgs>
+  responsiblePurchases?: boolean | Prisma.CompanyEmployee$responsiblePurchasesArgs<ExtArgs>
   reviewedRewards?: boolean | Prisma.CompanyEmployee$reviewedRewardsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyEmployeeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["companyEmployee"]>
@@ -1006,6 +1125,7 @@ export type CompanyEmployeeInclude<ExtArgs extends runtime.Types.Extensions.Inte
   role?: boolean | Prisma.CompanyEmployee$roleArgs<ExtArgs>
   registeredCustomers?: boolean | Prisma.CompanyEmployee$registeredCustomersArgs<ExtArgs>
   registeredPurchases?: boolean | Prisma.CompanyEmployee$registeredPurchasesArgs<ExtArgs>
+  responsiblePurchases?: boolean | Prisma.CompanyEmployee$responsiblePurchasesArgs<ExtArgs>
   reviewedRewards?: boolean | Prisma.CompanyEmployee$reviewedRewardsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyEmployeeCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1017,6 +1137,7 @@ export type $CompanyEmployeePayload<ExtArgs extends runtime.Types.Extensions.Int
     role: Prisma.$UserRolesPayload<ExtArgs> | null
     registeredCustomers: Prisma.$CompanyCustomerPayload<ExtArgs>[]
     registeredPurchases: Prisma.$PurchasePayload<ExtArgs>[]
+    responsiblePurchases: Prisma.$PurchasePayload<ExtArgs>[]
     reviewedRewards: Prisma.$CustomerRewardPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1371,6 +1492,7 @@ export interface Prisma__CompanyEmployeeClient<T, Null = never, ExtArgs extends 
   role<T extends Prisma.CompanyEmployee$roleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CompanyEmployee$roleArgs<ExtArgs>>): Prisma.Prisma__UserRolesClient<runtime.Types.Result.GetResult<Prisma.$UserRolesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   registeredCustomers<T extends Prisma.CompanyEmployee$registeredCustomersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CompanyEmployee$registeredCustomersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyCustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   registeredPurchases<T extends Prisma.CompanyEmployee$registeredPurchasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CompanyEmployee$registeredPurchasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  responsiblePurchases<T extends Prisma.CompanyEmployee$responsiblePurchasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CompanyEmployee$responsiblePurchasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewedRewards<T extends Prisma.CompanyEmployee$reviewedRewardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CompanyEmployee$reviewedRewardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerRewardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1802,6 +1924,30 @@ export type CompanyEmployee$registeredCustomersArgs<ExtArgs extends runtime.Type
  * CompanyEmployee.registeredPurchases
  */
 export type CompanyEmployee$registeredPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude<ExtArgs> | null
+  where?: Prisma.PurchaseWhereInput
+  orderBy?: Prisma.PurchaseOrderByWithRelationInput | Prisma.PurchaseOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseScalarFieldEnum | Prisma.PurchaseScalarFieldEnum[]
+}
+
+/**
+ * CompanyEmployee.responsiblePurchases
+ */
+export type CompanyEmployee$responsiblePurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Purchase
    */

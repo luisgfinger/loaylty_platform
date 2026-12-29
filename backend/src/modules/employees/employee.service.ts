@@ -320,6 +320,8 @@ export async function listEmployees(
         employee
           .isActive,
 
+      companyPersonIsActive: employee.companyPerson.isActive,
+
       admissionDate:
         employee
           .admissionDate,

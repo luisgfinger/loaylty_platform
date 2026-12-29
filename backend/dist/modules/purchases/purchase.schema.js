@@ -20,6 +20,12 @@ export const createPurchaseSchema = z.object({
         .iso.date({ message: "Informe uma data da venda válida" })
         .refine((value) => value >= "1000-01-01" && value <= getDayKey(new Date()), { message: "A data da venda não pode ser futura nem inválida" })
         .optional(),
+    responsibleEmployeeId: z
+        .number({ message: "Informe um funcionário responsável válido" })
+        .int({ message: "Informe um funcionário responsável válido" })
+        .min(1, { message: "Informe um funcionário responsável válido" })
+        .max(4294967295, { message: "Informe um funcionário responsável válido" })
+        .optional(),
     amount: z.coerce
         .number()
         .positive({

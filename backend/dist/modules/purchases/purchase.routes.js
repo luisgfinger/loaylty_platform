@@ -28,7 +28,7 @@ export async function purchaseRoutes(app) {
             return reply
                 .status(400)
                 .send({
-                error: parsed.error.issues.find((issue) => issue.path[0] === "purchaseDate")?.message ?? "Dados inválidos",
+                error: parsed.error.issues.find((issue) => issue.path[0] === "purchaseDate" || issue.path[0] === "responsibleEmployeeId")?.message ?? "Dados inválidos",
                 details: parsed
                     .error
                     .issues,
@@ -36,13 +36,19 @@ export async function purchaseRoutes(app) {
         }
         try {
             const purchase = await createPurchase(companyId, authenticatedUser
-                .employeeId, parsed.data);
+                .employeeId, authenticatedUser.role, parsed.data);
             return reply
                 .status(201)
                 .send(purchase);
         }
         catch (error) {
             if (error instanceof Error) {
+                if (error.message === "PURCHASE_RESPONSIBLE_FORBIDDEN") {
+                    return reply.status(403).send({ error: "Somente administradores podem registrar vendas em nome de outro funcionário" });
+                }
+                if (error.message === "PURCHASE_RESPONSIBLE_INVALID") {
+                    return reply.status(400).send({ error: "Funcionário responsável não encontrado ou inativo nesta empresa" });
+                }
                 if (error.message ===
                     "CUSTOMER_NOT_FOUND") {
                     return reply

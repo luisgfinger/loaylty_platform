@@ -7,6 +7,7 @@ import type {
 } from "./purchase.schema.js";
 
 import { resolvePurchaseDate } from "./purchase-date.js";
+import { purchaseEmployeeSummary, resolvePurchaseEmployees } from "./purchase-responsibility.js";
 
 import {
   ensureCustomerCycle,
@@ -36,6 +37,7 @@ const CASHIER_DELETE_WINDOW_SECONDS =
 export async function createPurchase(
   companyId: number,
   employeeId: number,
+  role: string | null,
   data: CreatePurchaseInput
 ) {
   // ==================================================
@@ -100,44 +102,11 @@ export async function createPurchase(
     async (tx) => {
       await lockCustomerProgress(tx, customer.idCompanyCustomer);
 
-      // ===============================================
-      // VALIDAR FUNCIONÁRIO RESPONSÁVEL
-      // ===============================================
-
-      const responsibleEmployee =
-        await tx.companyEmployee.findFirst({
-          where: {
-            idCompanyEmployee:
-              employeeId,
-
-            isActive:
-              true,
-
-            companyPerson: {
-              Company_idCompany:
-                companyId,
-
-              isActive:
-                true,
-            },
-          },
-
-          include: {
-            companyPerson: {
-              include: {
-                person:
-                  true,
-              },
-            },
-          },
-        });
-
-
-      if (!responsibleEmployee) {
-        throw new Error(
-          "EMPLOYEE_NOT_AUTHORIZED"
-        );
-      }
+      // Valida o operador e, somente para ADMIN, o responsável escolhido.
+      // O registro continua vinculado ao usuário autenticado para auditoria.
+      const { operator, responsible } = await resolvePurchaseEmployees(
+        tx, companyId, employeeId, role, data.responsibleEmployeeId
+      );
 
 
       // ===============================================
@@ -156,7 +125,10 @@ export async function createPurchase(
                 .idCompanyCustomer,
 
             RegisteredByEmployee_idCompanyEmployee:
-              employeeId,
+              operator.idCompanyEmployee,
+
+            ResponsibleEmployee_idCompanyEmployee:
+              responsible.idCompanyEmployee,
 
             fiscalDocumentNumber:
               data
@@ -250,23 +222,9 @@ export async function createPurchase(
         },
 
 
-        registeredBy: {
-          idCompanyEmployee:
-            responsibleEmployee
-              .idCompanyEmployee,
+        registeredBy: purchaseEmployeeSummary(operator),
 
-          cpf:
-            responsibleEmployee
-              .companyPerson
-              .person
-              .cpf,
-
-          name:
-            responsibleEmployee
-              .companyPerson
-              .person
-              .name,
-        },
+        responsibleEmployee: purchaseEmployeeSummary(responsible),
 
 
         cycle:
@@ -569,6 +527,14 @@ export async function listCompanyPurchases(
             },
           },
         },
+
+        responsibleEmployee: {
+          include: {
+            companyPerson: {
+              include: { person: true },
+            },
+          },
+        },
       },
 
       orderBy: {
@@ -622,30 +588,13 @@ export async function listCompanyPurchases(
                 .name,
           },
 
-          registeredBy:
-            purchase
-              .registeredByEmployee
-              ? {
-                  idCompanyEmployee:
-                    purchase
-                      .registeredByEmployee
-                      .idCompanyEmployee,
+          registeredBy: purchase.registeredByEmployee
+            ? purchaseEmployeeSummary(purchase.registeredByEmployee)
+            : null,
 
-                  cpf:
-                    purchase
-                      .registeredByEmployee
-                      .companyPerson
-                      .person
-                      .cpf,
-
-                  name:
-                    purchase
-                      .registeredByEmployee
-                      .companyPerson
-                      .person
-                      .name,
-                }
-              : null,
+          responsibleEmployee: purchase.responsibleEmployee
+            ? purchaseEmployeeSummary(purchase.responsibleEmployee)
+            : null,
         })
       ),
   };
@@ -732,6 +681,14 @@ export async function listCustomerPurchases(
             },
           },
         },
+
+        responsibleEmployee: {
+          include: {
+            companyPerson: {
+              include: { person: true },
+            },
+          },
+        },
       },
 
       orderBy: {
@@ -797,30 +754,13 @@ export async function listCustomerPurchases(
             purchase.registeredAt,
 
 
-          registeredBy:
-            purchase
-              .registeredByEmployee
-              ? {
-                  idCompanyEmployee:
-                    purchase
-                      .registeredByEmployee
-                      .idCompanyEmployee,
+          registeredBy: purchase.registeredByEmployee
+            ? purchaseEmployeeSummary(purchase.registeredByEmployee)
+            : null,
 
-                  cpf:
-                    purchase
-                      .registeredByEmployee
-                      .companyPerson
-                      .person
-                      .cpf,
-
-                  name:
-                    purchase
-                      .registeredByEmployee
-                      .companyPerson
-                      .person
-                      .name,
-                }
-              : null,
+          responsibleEmployee: purchase.responsibleEmployee
+            ? purchaseEmployeeSummary(purchase.responsibleEmployee)
+            : null,
         })
       ),
   };

@@ -14,6 +14,7 @@ export interface EmployeePerson {
 export interface EmployeeListItem {
   idCompanyEmployee: number
   isActive: boolean
+  companyPersonIsActive?: boolean
   admissionDate: string | null
   terminationDate: string | null
   createdAt: string

@@ -17,6 +17,7 @@ export interface Purchase {
   purchaseDate: string
   registeredAt?: string
   registeredBy: PurchaseRegisteredBy | null
+  responsibleEmployee?: PurchaseRegisteredBy | null
 }
 
 export interface CreatedPurchase extends Purchase {
@@ -48,4 +49,5 @@ export interface CreatePurchaseInput {
   fiscalDocumentNumber: string
   amount: number
   purchaseDate?: string
+  responsibleEmployeeId?: number
 }
