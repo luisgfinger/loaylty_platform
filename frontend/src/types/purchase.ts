@@ -15,6 +15,7 @@ export interface Purchase {
   fiscalDocumentNumber: string | null
   amount: string
   purchaseDate: string
+  registeredAt?: string
   registeredBy: PurchaseRegisteredBy | null
 }
 
@@ -46,4 +47,5 @@ export interface CreatePurchaseInput {
   cpf: string
   fiscalDocumentNumber: string
   amount: number
+  purchaseDate?: string
 }

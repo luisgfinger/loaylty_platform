@@ -1490,7 +1490,8 @@ export const PurchaseScalarFieldEnum = {
   fiscalDocumentNumber: 'fiscalDocumentNumber',
   amount: 'amount',
   rewardFundContribution: 'rewardFundContribution',
-  purchaseDate: 'purchaseDate'
+  purchaseDate: 'purchaseDate',
+  registeredAt: 'registeredAt'
 } as const
 
 export type PurchaseScalarFieldEnum = (typeof PurchaseScalarFieldEnum)[keyof typeof PurchaseScalarFieldEnum]

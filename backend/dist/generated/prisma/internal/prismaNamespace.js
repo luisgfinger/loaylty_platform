@@ -161,7 +161,8 @@ export const PurchaseScalarFieldEnum = {
     fiscalDocumentNumber: 'fiscalDocumentNumber',
     amount: 'amount',
     rewardFundContribution: 'rewardFundContribution',
-    purchaseDate: 'purchaseDate'
+    purchaseDate: 'purchaseDate',
+    registeredAt: 'registeredAt'
 };
 export const CustomerJourneyScalarFieldEnum = {
     idCustomerJourney: 'idCustomerJourney',

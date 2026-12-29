@@ -6,6 +6,8 @@ import type {
   CreatePurchaseInput,
 } from "./purchase.schema.js";
 
+import { resolvePurchaseDate } from "./purchase-date.js";
+
 import {
   ensureCustomerCycle,
 } from "../loyalty/cycle.service.js";
@@ -212,6 +214,8 @@ export async function createPurchase(
       // REGISTRAR VENDA
       // ===============================================
 
+      const purchaseDate = resolvePurchaseDate(data.purchaseDate);
+
       const purchase =
         await tx.purchase.create({
           data: {
@@ -230,6 +234,8 @@ export async function createPurchase(
               data.amount,
 
             rewardFundContribution,
+
+            ...(purchaseDate ? { purchaseDate } : {}),
           },
         });
 
@@ -288,6 +294,9 @@ export async function createPurchase(
         purchaseDate:
           purchase
             .purchaseDate,
+
+        registeredAt:
+          purchase.registeredAt,
 
 
         customer: {
@@ -441,7 +450,7 @@ export async function deletePurchase(
         // - Node.js
         // - Windows
         //
-        // purchaseDate e CURRENT_TIMESTAMP são
+        // registeredAt e CURRENT_TIMESTAMP são
         // comparados pelo mesmo servidor MySQL.
         // ---------------------------------------------
 
@@ -457,7 +466,7 @@ export async function deletePurchase(
             SELECT
               TIMESTAMPDIFF(
                 SECOND,
-                purchaseDate,
+                registeredAt,
                 CURRENT_TIMESTAMP(3)
               ) AS elapsedSeconds
             FROM \`Purchase\`
@@ -815,6 +824,9 @@ export async function listCompanyPurchases(
             purchase
               .purchaseDate,
 
+          registeredAt:
+            purchase.registeredAt,
+
           amount:
             purchase
               .amount
@@ -1011,6 +1023,9 @@ export async function listCustomerPurchases(
           purchaseDate:
             purchase
               .purchaseDate,
+
+          registeredAt:
+            purchase.registeredAt,
 
 
           registeredBy:

@@ -50,6 +50,7 @@ export type PurchaseMinAggregateOutputType = {
   amount: runtime.Decimal | null
   rewardFundContribution: runtime.Decimal | null
   purchaseDate: Date | null
+  registeredAt: Date | null
 }
 
 export type PurchaseMaxAggregateOutputType = {
@@ -60,6 +61,7 @@ export type PurchaseMaxAggregateOutputType = {
   amount: runtime.Decimal | null
   rewardFundContribution: runtime.Decimal | null
   purchaseDate: Date | null
+  registeredAt: Date | null
 }
 
 export type PurchaseCountAggregateOutputType = {
@@ -70,6 +72,7 @@ export type PurchaseCountAggregateOutputType = {
   amount: number
   rewardFundContribution: number
   purchaseDate: number
+  registeredAt: number
   _all: number
 }
 
@@ -98,6 +101,7 @@ export type PurchaseMinAggregateInputType = {
   amount?: true
   rewardFundContribution?: true
   purchaseDate?: true
+  registeredAt?: true
 }
 
 export type PurchaseMaxAggregateInputType = {
@@ -108,6 +112,7 @@ export type PurchaseMaxAggregateInputType = {
   amount?: true
   rewardFundContribution?: true
   purchaseDate?: true
+  registeredAt?: true
 }
 
 export type PurchaseCountAggregateInputType = {
@@ -118,6 +123,7 @@ export type PurchaseCountAggregateInputType = {
   amount?: true
   rewardFundContribution?: true
   purchaseDate?: true
+  registeredAt?: true
   _all?: true
 }
 
@@ -215,6 +221,7 @@ export type PurchaseGroupByOutputType = {
   amount: runtime.Decimal
   rewardFundContribution: runtime.Decimal
   purchaseDate: Date
+  registeredAt: Date
   _count: PurchaseCountAggregateOutputType | null
   _avg: PurchaseAvgAggregateOutputType | null
   _sum: PurchaseSumAggregateOutputType | null
@@ -248,6 +255,7 @@ export type PurchaseWhereInput = {
   amount?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFilter<"Purchase"> | Date | string
+  registeredAt?: Prisma.DateTimeFilter<"Purchase"> | Date | string
   customer?: Prisma.XOR<Prisma.CompanyCustomerScalarRelationFilter, Prisma.CompanyCustomerWhereInput>
   registeredByEmployee?: Prisma.XOR<Prisma.CompanyEmployeeNullableScalarRelationFilter, Prisma.CompanyEmployeeWhereInput> | null
 }
@@ -260,6 +268,7 @@ export type PurchaseOrderByWithRelationInput = {
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
   purchaseDate?: Prisma.SortOrder
+  registeredAt?: Prisma.SortOrder
   customer?: Prisma.CompanyCustomerOrderByWithRelationInput
   registeredByEmployee?: Prisma.CompanyEmployeeOrderByWithRelationInput
   _relevance?: Prisma.PurchaseOrderByRelevanceInput
@@ -276,6 +285,7 @@ export type PurchaseWhereUniqueInput = Prisma.AtLeast<{
   amount?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFilter<"Purchase"> | Date | string
+  registeredAt?: Prisma.DateTimeFilter<"Purchase"> | Date | string
   customer?: Prisma.XOR<Prisma.CompanyCustomerScalarRelationFilter, Prisma.CompanyCustomerWhereInput>
   registeredByEmployee?: Prisma.XOR<Prisma.CompanyEmployeeNullableScalarRelationFilter, Prisma.CompanyEmployeeWhereInput> | null
 }, "idPurchase">
@@ -288,6 +298,7 @@ export type PurchaseOrderByWithAggregationInput = {
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
   purchaseDate?: Prisma.SortOrder
+  registeredAt?: Prisma.SortOrder
   _count?: Prisma.PurchaseCountOrderByAggregateInput
   _avg?: Prisma.PurchaseAvgOrderByAggregateInput
   _max?: Prisma.PurchaseMaxOrderByAggregateInput
@@ -306,6 +317,7 @@ export type PurchaseScalarWhereWithAggregatesInput = {
   amount?: Prisma.DecimalWithAggregatesFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalWithAggregatesFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeWithAggregatesFilter<"Purchase"> | Date | string
+  registeredAt?: Prisma.DateTimeWithAggregatesFilter<"Purchase"> | Date | string
 }
 
 export type PurchaseCreateInput = {
@@ -314,6 +326,7 @@ export type PurchaseCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Date | string
+  registeredAt?: Date | string
   customer: Prisma.CompanyCustomerCreateNestedOneWithoutPurchasesInput
   registeredByEmployee?: Prisma.CompanyEmployeeCreateNestedOneWithoutRegisteredPurchasesInput
 }
@@ -326,6 +339,7 @@ export type PurchaseUncheckedCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Date | string
+  registeredAt?: Date | string
 }
 
 export type PurchaseUpdateInput = {
@@ -334,6 +348,7 @@ export type PurchaseUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CompanyCustomerUpdateOneRequiredWithoutPurchasesNestedInput
   registeredByEmployee?: Prisma.CompanyEmployeeUpdateOneWithoutRegisteredPurchasesNestedInput
 }
@@ -346,6 +361,7 @@ export type PurchaseUncheckedUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PurchaseCreateManyInput = {
@@ -356,6 +372,7 @@ export type PurchaseCreateManyInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Date | string
+  registeredAt?: Date | string
 }
 
 export type PurchaseUpdateManyMutationInput = {
@@ -364,6 +381,7 @@ export type PurchaseUpdateManyMutationInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PurchaseUncheckedUpdateManyInput = {
@@ -374,6 +392,7 @@ export type PurchaseUncheckedUpdateManyInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PurchaseListRelationFilter = {
@@ -400,6 +419,7 @@ export type PurchaseCountOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
   purchaseDate?: Prisma.SortOrder
+  registeredAt?: Prisma.SortOrder
 }
 
 export type PurchaseAvgOrderByAggregateInput = {
@@ -418,6 +438,7 @@ export type PurchaseMaxOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
   purchaseDate?: Prisma.SortOrder
+  registeredAt?: Prisma.SortOrder
 }
 
 export type PurchaseMinOrderByAggregateInput = {
@@ -428,6 +449,7 @@ export type PurchaseMinOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   rewardFundContribution?: Prisma.SortOrder
   purchaseDate?: Prisma.SortOrder
+  registeredAt?: Prisma.SortOrder
 }
 
 export type PurchaseSumOrderByAggregateInput = {
@@ -536,6 +558,7 @@ export type PurchaseCreateWithoutRegisteredByEmployeeInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Date | string
+  registeredAt?: Date | string
   customer: Prisma.CompanyCustomerCreateNestedOneWithoutPurchasesInput
 }
 
@@ -546,6 +569,7 @@ export type PurchaseUncheckedCreateWithoutRegisteredByEmployeeInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Date | string
+  registeredAt?: Date | string
 }
 
 export type PurchaseCreateOrConnectWithoutRegisteredByEmployeeInput = {
@@ -585,6 +609,7 @@ export type PurchaseScalarWhereInput = {
   amount?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFilter<"Purchase"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFilter<"Purchase"> | Date | string
+  registeredAt?: Prisma.DateTimeFilter<"Purchase"> | Date | string
 }
 
 export type PurchaseCreateWithoutCustomerInput = {
@@ -593,6 +618,7 @@ export type PurchaseCreateWithoutCustomerInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Date | string
+  registeredAt?: Date | string
   registeredByEmployee?: Prisma.CompanyEmployeeCreateNestedOneWithoutRegisteredPurchasesInput
 }
 
@@ -603,6 +629,7 @@ export type PurchaseUncheckedCreateWithoutCustomerInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Date | string
+  registeredAt?: Date | string
 }
 
 export type PurchaseCreateOrConnectWithoutCustomerInput = {
@@ -638,6 +665,7 @@ export type PurchaseCreateManyRegisteredByEmployeeInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Date | string
+  registeredAt?: Date | string
 }
 
 export type PurchaseUpdateWithoutRegisteredByEmployeeInput = {
@@ -646,6 +674,7 @@ export type PurchaseUpdateWithoutRegisteredByEmployeeInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CompanyCustomerUpdateOneRequiredWithoutPurchasesNestedInput
 }
 
@@ -656,6 +685,7 @@ export type PurchaseUncheckedUpdateWithoutRegisteredByEmployeeInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeInput = {
@@ -665,6 +695,7 @@ export type PurchaseUncheckedUpdateManyWithoutRegisteredByEmployeeInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PurchaseCreateManyCustomerInput = {
@@ -674,6 +705,7 @@ export type PurchaseCreateManyCustomerInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Date | string
+  registeredAt?: Date | string
 }
 
 export type PurchaseUpdateWithoutCustomerInput = {
@@ -682,6 +714,7 @@ export type PurchaseUpdateWithoutCustomerInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredByEmployee?: Prisma.CompanyEmployeeUpdateOneWithoutRegisteredPurchasesNestedInput
 }
 
@@ -692,6 +725,7 @@ export type PurchaseUncheckedUpdateWithoutCustomerInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PurchaseUncheckedUpdateManyWithoutCustomerInput = {
@@ -701,6 +735,7 @@ export type PurchaseUncheckedUpdateManyWithoutCustomerInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   rewardFundContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -713,6 +748,7 @@ export type PurchaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   amount?: boolean
   rewardFundContribution?: boolean
   purchaseDate?: boolean
+  registeredAt?: boolean
   customer?: boolean | Prisma.CompanyCustomerDefaultArgs<ExtArgs>
   registeredByEmployee?: boolean | Prisma.Purchase$registeredByEmployeeArgs<ExtArgs>
 }, ExtArgs["result"]["purchase"]>
@@ -727,9 +763,10 @@ export type PurchaseSelectScalar = {
   amount?: boolean
   rewardFundContribution?: boolean
   purchaseDate?: boolean
+  registeredAt?: boolean
 }
 
-export type PurchaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idPurchase" | "CompanyCustomer_idCompanyCustomer" | "RegisteredByEmployee_idCompanyEmployee" | "fiscalDocumentNumber" | "amount" | "rewardFundContribution" | "purchaseDate", ExtArgs["result"]["purchase"]>
+export type PurchaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idPurchase" | "CompanyCustomer_idCompanyCustomer" | "RegisteredByEmployee_idCompanyEmployee" | "fiscalDocumentNumber" | "amount" | "rewardFundContribution" | "purchaseDate" | "registeredAt", ExtArgs["result"]["purchase"]>
 export type PurchaseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.CompanyCustomerDefaultArgs<ExtArgs>
   registeredByEmployee?: boolean | Prisma.Purchase$registeredByEmployeeArgs<ExtArgs>
@@ -749,6 +786,7 @@ export type $PurchasePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     amount: runtime.Decimal
     rewardFundContribution: runtime.Decimal
     purchaseDate: Date
+    registeredAt: Date
   }, ExtArgs["result"]["purchase"]>
   composites: {}
 }
@@ -1127,6 +1165,7 @@ export interface PurchaseFieldRefs {
   readonly amount: Prisma.FieldRef<"Purchase", 'Decimal'>
   readonly rewardFundContribution: Prisma.FieldRef<"Purchase", 'Decimal'>
   readonly purchaseDate: Prisma.FieldRef<"Purchase", 'DateTime'>
+  readonly registeredAt: Prisma.FieldRef<"Purchase", 'DateTime'>
 }
     
 
